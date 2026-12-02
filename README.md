@@ -49,10 +49,10 @@
 <table>
   <tr>
     <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="存储库：插件与资源"><br>存储库 · 插件与资源</td>
-    <td align="center" width="50%"><img src="docs/images/storage-backups.png" width="100%" alt="存储库：备份"><br>存储库 · 备份汇总</td>
+    <td align="center" width="50%"><img src="docs/images/console.jpg" width="100%" alt="控制台"><br>控制台</td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/images/storage-trash.png" width="50%" alt="存储库：回收站"><br>回收站，删错了可以还原</td>
+    <td align="center" colspan="2"><img src="docs/images/quick-start.jpg" width="50%" alt="快捷开服"><br>快捷开服</td>
   </tr>
 </table>
 
