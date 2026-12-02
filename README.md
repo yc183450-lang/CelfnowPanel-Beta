@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/icon.png" width="112" alt="Celfnow Panel 图标">
+</p>
+
 <h1 align="center">Celfnow Panel | 橙风面板</h1>
 
 <p align="center">
@@ -6,7 +10,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows-F28C28" alt="Windows">
+  <img src="https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-F28C28" alt="Windows / Linux">
   <img src="https://img.shields.io/badge/Minecraft-Bedrock-2E7D32" alt="Bedrock">
   <img src="https://img.shields.io/badge/License-CC%20BY--ND%204.0-lightgrey" alt="CC BY-ND 4.0">
 </p>
@@ -15,6 +19,10 @@
   <a href="https://github.com/yc183450-lang/CelfnowPanel-Beta/releases">
     <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-F28C28?style=for-the-badge" alt="下载最新版">
   </a>
+</p>
+
+<p align="center">
+  官方 QQ 交流群：<b>1129932511</b>
 </p>
 
 <p align="center">
@@ -58,12 +66,12 @@
 
 ## 下载和使用 📦
 
-1. 到本仓库的 [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases) 页面下载最新版安装包，安装后运行
-2. 第一次打开，点「添加服务器」，选择 `bedrock_server.exe` 所在的文件夹
+1. 到本仓库的 [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases) 页面下载对应平台（Windows / Linux）的最新版安装包，安装后运行
+2. 第一次打开，点「添加服务器」，选择服务端所在文件夹（Windows 是 `bedrock_server.exe`，Linux 是 `bedrock_server`）
 3. 想用「在线统计」「入服欢迎」，请**用面板来启动服务器**（面板需要读到控制台日志）
 
 > [!NOTE]
-> 安装包没有做代码签名，Windows 可能弹出「已保护你的电脑」的提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
+> Windows 版安装包没有做代码签名，可能弹出「已保护你的电脑」的提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
 
 ## 常见问题
 
