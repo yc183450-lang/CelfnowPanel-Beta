@@ -1,60 +1,125 @@
-# Celfnow Panel | 橙风面板
+<h1 align="center">Celfnow Panel | 橙风面板</h1>
 
-这有可能是目前**最好用的**开服面板
+<p align="center">
+  Minecraft 服务器管理面板<br>
+  即开即用 · 不依赖浏览器 · 专为开服设计
+</p>
 
-由淮南小橘（橙黄菌 Chemu）带领的Dreamland Studio开发
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows-F28C28" alt="Windows">
+  <img src="https://img.shields.io/badge/Minecraft-Bedrock-2E7D32" alt="Bedrock">
+  <img src="https://img.shields.io/badge/License-CC%20BY--ND%204.0-lightgrey" alt="CC BY-ND 4.0">
+</p>
 
-### 我们的优点✅：
+<p align="center">
+  <a href="https://github.com/yc183450-lang/CelfnowPanel-Beta/releases">
+    <img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD%E6%9C%80%E6%96%B0%E7%89%88-F28C28?style=for-the-badge" alt="下载最新版">
+  </a>
+</p>
 
-即开即用，不依赖浏览器，专为Minecraft开服设计
+<p align="center">
+  <img src="docs/images/home.png" width="90%" alt="面板主页">
+</p>
 
-## 01 | 我们的愿景与当前实现
+这有可能是目前**最好用的**开服面板。
 
-我们目前希望构建一个生态化的Minecraft社区 希望给广大玩家以及私人服务器经营者提供更好的环境，更便利的体验。
-这个开服面板便是我们早期项目之一。我们目前设计了一些专为私人服务器经营者设计的功能，例如快捷开服，帮助你快速构建服务器
-同时还加入了一些专为Minecraft的社区设计的小功能 就例如玩家在线排行看板 还有流量统计。
-我们还同时融入了存档与服务端拷贝 文件管理 以及日志合并等功能。
-我们希望私人服务器经营者在自己私人构建的服务器上面也能拥有专业面板商的体验。
+## 功能亮点
 
-## 02 | 下载和使用📦
+<table>
+  <tr>
+    <td width="50%"><b>快捷开服</b><br>帮你快速搭起一台服务器</td>
+    <td width="50%"><b>多服务器管理</b><br>主页卡片上直接看到每台服务器的运行状态、在线人数和运行时长</td>
+  </tr>
+  <tr>
+    <td><b>存储库</b><br>插件、资源包、行为包、附加包集中放一处，拖进来就能导入，再一键装到服务器</td>
+    <td><b>备份</b><br>存档备份和服务端备份，支持完整和增量</td>
+  </tr>
+  <tr>
+    <td><b>在线排行</b><br>玩家在线排行看板，谁在线最久一眼看清</td>
+    <td><b>流量统计</b><br>掌握服务器的网络流量情况</td>
+  </tr>
+  <tr>
+    <td><b>文件管理</b><br>在面板里直接管理服务器文件</td>
+    <td><b>日志合并</b><br>把多份日志合成一份，方便查事</td>
+  </tr>
+</table>
 
-1. 到本仓库的 **Releases** 页面下载最新版安装包，安装后运行
+## 截图
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="存储库：插件与资源"><br>存储库 · 插件与资源</td>
+    <td align="center" width="50%"><img src="docs/images/storage-backups.png" width="100%" alt="存储库：备份"><br>存储库 · 备份汇总</td>
+  </tr>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/images/storage-trash.png" width="50%" alt="存储库：回收站"><br>回收站，删错了可以还原</td>
+  </tr>
+</table>
+
+## 下载和使用 📦
+
+1. 到本仓库的 [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases) 页面下载最新版安装包，安装后运行
 2. 第一次打开，点「添加服务器」，选择 `bedrock_server.exe` 所在的文件夹
 3. 想用「在线统计」「入服欢迎」，请**用面板来启动服务器**（面板需要读到控制台日志）
 
+> [!NOTE]
 > 安装包没有做代码签名，Windows 可能弹出「已保护你的电脑」的提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
 
-## 03 | 目前已知缺陷📍
-- 暂时只支持基岩版服务器 后续依据情况适配JAVA
+## 常见问题
 
-  > [!TIP]
-  >
-  > **出现bug需要报修或新功能建议？**
-  >
-  > 请访问 [Issues](../../issues)，并结合情况做如下准备
-  >
-  > 如果是bug，请附带以下信息方便我们进行调整：
-  >
-  > - 面板版本（「关于」页里能看到）和 服务端 版本
-  > - 怎么操作之后出的问题
-  > - 截图或控制台里的报错
-  >
-  > 如果是建议，也可附带以下信息便于我们理解具体的细节：
-  >
-  > - 建议的主要内容与大致描述
-  > - 【可选】可附带草图或相关链接用于说明
+<details>
+<summary>支持 Java 版服务器吗？</summary>
 
-## 04 | 有关开源🔏
+暂时只支持基岩版，后续依据情况适配 Java。
 
-由于本工作室的相关决议，本软件闭源且使用[CC BY-ND 4.0协议](https://creativecommons.org/licenses/by-nd/4.0/)⚖，在本协议中，您将不可以在不授权的基础上对本程序进行任何修改
+</details>
 
-## 05 | 联系我们🔧
+<details>
+<summary>为什么要从面板里启动服务器？</summary>
 
-##### 1.Bilibili 
+「在线统计」「入服欢迎」需要读取控制台日志，只有通过面板启动的服务器，面板才读得到。
 
-UID：3546394214271773
+</details>
 
-##### 2.官方QQ交流群
+## 关于我们
 
-请记住目前唯一官方群聊，以得到我们的技术支持：1129932511
+由淮南小橘（橙黄菌 Chemu）带领的 Dreamland Studio 开发。
 
+我们希望构建一个生态化的 Minecraft 社区，给广大玩家和私人服务器经营者更好的环境、更便利的体验。这个开服面板是我们的早期项目之一。
+
+面板里有专为私人服务器经营者设计的功能，比如快捷开服，帮你快速搭起服务器；也有专为 Minecraft 社区设计的小功能，比如玩家在线排行看板和流量统计；还有存档与服务端拷贝、文件管理、日志合并等。我们希望私人服务器经营者在自己搭的服务器上，也能用上专业面板的体验。
+
+## 已知缺陷与反馈 📍
+
+- 暂时只支持基岩版服务器，后续依据情况适配 Java
+
+> [!TIP]
+> **出现 bug 需要报修，或者有新功能建议？**
+>
+> 请到 [Issues](https://github.com/yc183450-lang/CelfnowPanel-Beta/issues) 提交，并结合情况做如下准备。
+>
+> 如果是 bug，请附带以下信息方便我们调整：
+>
+> - 面板版本（「关于」页里能看到）和服务端版本
+> - 怎么操作之后出的问题
+> - 截图或控制台里的报错
+>
+> 如果是建议，也可以附带以下信息，便于我们理解细节：
+>
+> - 建议的主要内容与大致描述
+> - 【可选】草图或相关链接
+
+## 有关开源 🔏
+
+由于本工作室的相关决议，本软件闭源，并使用 [CC BY-ND 4.0 协议](https://creativecommons.org/licenses/by-nd/4.0/) ⚖。在本协议中，您不可以在未经授权的情况下对本程序进行任何修改。
+
+## 联系我们 🔧
+
+| 渠道 | 信息 |
+| --- | --- |
+| Bilibili | [UID 3546394214271773](https://space.bilibili.com/3546394214271773) |
+| 官方 QQ 交流群 | 1129932511（请记住，这是目前唯一的官方群，技术支持请到这里） |
+
+<p align="center">
+  <sub>Dreamland Studio · 橙风面板</sub>
+</p>
