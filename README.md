@@ -87,12 +87,54 @@
 
 ### 下载与使用
 
-1. 前往 [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases) 下载对应平台（Windows / Linux）的最新版，安装后启动。
+1. 前往 [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases) 下载对应平台的最新版。Windows 版双击即可启动；Linux 版见下方「Linux 版安装」。
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
+
+#### Linux 版安装
+
+Linux 版是**单文件可执行程序**：不用安装、不需要 root，也不依赖系统里的 Python / Qt / Node —— Qt6 运行时已经打包在文件内部。
+
+1. 从 [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases) 下载 `CelfnowPanel<版本>Linux.celfnowpanel`。
+2. 给文件加上执行权限：
+
+   ```bash
+   chmod +x CelfnowPanel1.1.11Linux.celfnowpanel
+   ```
+
+3. 在终端里运行：
+
+   ```bash
+   ./CelfnowPanel1.1.11Linux.celfnowpanel
+   ```
+
+4. 首次启动会让你选「默认存储区」（默认 `~/CelfnowPanel`），确认后自动生成 `servers`、`downloads`、`library`、`backups`、`logs` 五个目录。
+
+| 项目 | 要求 |
+| --- | --- |
+| 架构 | x86-64（amd64） |
+| 系统 | 带图形桌面的 Linux（GNOME / KDE / XFCE 等） |
+| glibc | ≥ 2.14（2011 年之后发布的发行版基本都满足） |
+| 权限 | 普通用户即可，**不要用 `sudo` 运行** |
+
+> [!NOTE]
+> 面板是桌面程序，纯命令行的服务器（没有图形环境）启动不了。
+> 文件管理器里双击可能没反应，因为 `.celfnowpanel` 不是系统认识的可执行扩展名——用终端启动，或右键「属性 → 允许作为程序执行」。
+
+想把它放进应用菜单，可以新建 `~/.local/share/applications/celfnow-panel.desktop`（`Exec` 改成你实际放程序的路径）：
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Celfnow Panel
+Comment=橙风面板 · Minecraft 服务器管理面板
+Exec=/home/你的用户名/CelfnowPanel1.1.11Linux.celfnowpanel
+Terminal=false
+Categories=Game;Utility;
+```
 
 ### 常见问题
 
@@ -207,12 +249,54 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 
 ### Download & Usage
 
-1. Download the latest release for Windows or Linux from [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases), install it, and launch the panel.
+1. Download the latest release for your platform from [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases). On Windows, just run the `.exe`; on Linux, see "Linux Installation" below.
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
+
+#### Linux Installation
+
+The Linux build is a **single self-contained executable**: no installer, no root, and no system Python / Qt / Node required — the Qt6 runtime is bundled inside the file.
+
+1. Download `CelfnowPanel<version>Linux.celfnowpanel` from [Releases](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases).
+2. Make it executable:
+
+   ```bash
+   chmod +x CelfnowPanel1.1.11Linux.celfnowpanel
+   ```
+
+3. Launch it from a terminal:
+
+   ```bash
+   ./CelfnowPanel1.1.11Linux.celfnowpanel
+   ```
+
+4. On first launch you will be asked to choose a **default storage folder** (defaults to `~/CelfnowPanel`). The panel then creates `servers`, `downloads`, `library`, `backups` and `logs` inside it.
+
+| Requirement | Details |
+| --- | --- |
+| Architecture | x86-64 (amd64) |
+| Desktop | A Linux desktop session (GNOME / KDE / XFCE, …) |
+| glibc | ≥ 2.14 (any distro released after 2011) |
+| Privileges | A normal user account — **do not run it with `sudo`** |
+
+> [!NOTE]
+> The panel is a desktop application, so it will not start on a headless server.
+> Double-clicking the file may do nothing, because `.celfnowpanel` is not a known executable extension — launch it from a terminal, or use "Properties → Allow executing file as program".
+
+To add it to your application menu, create `~/.local/share/applications/celfnow-panel.desktop` (point `Exec` at wherever you keep the binary):
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Celfnow Panel
+Comment=Minecraft server management panel
+Exec=/home/your-user/CelfnowPanel1.1.11Linux.celfnowpanel
+Terminal=false
+Categories=Game;Utility;
+```
 
 ### FAQ
 
@@ -277,3 +361,4 @@ Celfnow Panel is closed source by studio policy and released under the [CC BY-ND
 <p align="center">
   <sub>Dreamland Studio · Celfnow Panel / 橙风面板</sub>
 </p>
+
