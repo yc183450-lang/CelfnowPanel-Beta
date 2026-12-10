@@ -19,7 +19,7 @@
   <img src="https://img.shields.io/badge/Minecraft-Bedrock-2E7D32" alt="Bedrock">
   <img src="https://img.shields.io/badge/Java-Coming%20Soon-F89820" alt="Java coming soon">
   <img src="https://img.shields.io/github/v/release/yc183450-lang/CelfnowPanel-Beta?label=Release&amp;color=F28C28" alt="Latest release">
-  <img src="https://img.shields.io/badge/License-CC%20BY--ND%204.0-lightgrey" alt="CC BY-ND 4.0">
+  <img src="https://img.shields.io/badge/License-Proprietary-lightgrey" alt="Proprietary License">
 </p>
 
 <p align="center">
@@ -102,13 +102,13 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 2. 给文件加上执行权限：
 
    ```bash
-   chmod +x CelfnowPanel1.1.11Linux.celfnowpanel
+   chmod +x CelfnowPanel1.3.0Linux.celfnowpanel
    ```
 
 3. 在终端里运行：
 
    ```bash
-   ./CelfnowPanel1.1.11Linux.celfnowpanel
+   ./CelfnowPanel1.3.0Linux.celfnowpanel
    ```
 
 4. 首次启动会让你选「默认存储区」（默认 `~/CelfnowPanel`），确认后自动生成 `servers`、`downloads`、`library`、`backups`、`logs` 五个目录。
@@ -131,7 +131,7 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 Type=Application
 Name=Celfnow Panel
 Comment=橙风面板 · Minecraft 服务器管理面板
-Exec=/home/你的用户名/CelfnowPanel1.1.11Linux.celfnowpanel
+Exec=/home/你的用户名/CelfnowPanel1.3.0Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -187,7 +187,14 @@ Windows 和 Linux。
 
 ### 开源与许可
 
-由于工作室的相关决议，本软件为闭源软件，使用 [CC BY-ND 4.0 协议](https://creativecommons.org/licenses/by-nd/4.0/) 发布。未经授权，请勿修改本程序或分发修改后的版本。
+本软件为**闭源专有软件**，不是开源软件。完整条款见 [LICENSE](LICENSE)（最终用户许可协议）。
+
+简单说：
+
+- **可以**：安装在自己的设备上，管理自己的 Minecraft 服务器
+- **不可以**：再分发、转售、反向工程、修改后分发
+- **例外**：软件内的 Qt / PySide6 组件仍按 LGPL v3 授权，其相关权利不受本协议限制
+- 需要商业授权或二次分发许可，请通过下方方式联系我们
 
 ### 联系我们
 
@@ -264,13 +271,13 @@ The Linux build is a **single self-contained executable**: no installer, no root
 2. Make it executable:
 
    ```bash
-   chmod +x CelfnowPanel1.1.11Linux.celfnowpanel
+   chmod +x CelfnowPanel1.3.0Linux.celfnowpanel
    ```
 
 3. Launch it from a terminal:
 
    ```bash
-   ./CelfnowPanel1.1.11Linux.celfnowpanel
+   ./CelfnowPanel1.3.0Linux.celfnowpanel
    ```
 
 4. On first launch you will be asked to choose a **default storage folder** (defaults to `~/CelfnowPanel`). The panel then creates `servers`, `downloads`, `library`, `backups` and `logs` inside it.
@@ -293,7 +300,7 @@ To add it to your application menu, create `~/.local/share/applications/celfnow-
 Type=Application
 Name=Celfnow Panel
 Comment=Minecraft server management panel
-Exec=/home/your-user/CelfnowPanel1.1.11Linux.celfnowpanel
+Exec=/home/your-user/CelfnowPanel1.3.0Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -349,7 +356,14 @@ We want to build a more vibrant Minecraft community, with better environments an
 
 ### License
 
-Celfnow Panel is closed source by studio policy and released under the [CC BY-ND 4.0 license](https://creativecommons.org/licenses/by-nd/4.0/). You may not modify the program or distribute modified versions without permission.
+Celfnow Panel is **proprietary, closed-source software** — not open source. See [LICENSE](LICENSE) for the full End User License Agreement.
+
+In short:
+
+- **Permitted**: install on your own devices and manage your own Minecraft servers
+- **Not permitted**: redistribution, resale, reverse engineering, or distributing modified versions
+- **Exception**: the bundled Qt / PySide6 components remain under LGPL v3, and those rights are not restricted by this Agreement
+- For commercial licensing or redistribution permission, contact us below
 
 ### Contact
 
