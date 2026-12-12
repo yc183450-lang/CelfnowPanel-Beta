@@ -70,6 +70,9 @@
 
 <table>
   <tr>
+    <td align="center" colspan="2"><img src="docs/images/home.png" width="90%" alt="主页"><br>主页 · 服务器总览</td>
+  </tr>
+  <tr>
     <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="存储库：插件与资源"><br>存储库 · 插件与资源</td>
     <td align="center" width="50%"><img src="docs/images/console.jpg" width="100%" alt="控制台"><br>控制台 · 实时日志与快捷命令</td>
   </tr>
@@ -238,6 +241,9 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 ### Screenshots
 
 <table>
+  <tr>
+    <td align="center" colspan="2"><img src="docs/images/home.png" width="90%" alt="Home"><br>Home · Server overview</td>
+  </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="Library: plugins and resources"><br>Library · Plugins &amp; resources</td>
     <td align="center" width="50%"><img src="docs/images/console.jpg" width="100%" alt="Console"><br>Console · Live logs &amp; quick commands</td>
