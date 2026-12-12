@@ -70,14 +70,28 @@
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="docs/images/home.png" width="90%" alt="主页"><br>主页 · 服务器总览</td>
+    <td align="center" width="50%"><img src="docs/images/home.png" width="100%" alt="主页"><br>主页 · 服务器总览</td>
+    <td align="center" width="50%"><img src="docs/images/overview.png" width="100%" alt="服务器概览"><br>服务器概览</td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="存储库：插件与资源"><br>存储库 · 插件与资源</td>
     <td align="center" width="50%"><img src="docs/images/console.jpg" width="100%" alt="控制台"><br>控制台 · 实时日志与快捷命令</td>
+    <td align="center" width="50%"><img src="docs/images/quick-start.jpg" width="100%" alt="快捷开服"><br>快捷开服 · 引导式开服流程</td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/images/quick-start.jpg" width="50%" alt="快捷开服"><br>快捷开服 · 引导式开服流程</td>
+    <td align="center" width="50%"><img src="docs/images/monitor.png" width="100%" alt="监控"><br>监控 · 所有服务器在线情况</td>
+    <td align="center" width="50%"><img src="docs/images/downloads.png" width="100%" alt="下载"><br>下载 · 服务端安装包管理</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="存储库"><br>存储库 · 插件与资源</td>
+    <td align="center" width="50%"><img src="docs/images/players.png" width="100%" alt="玩家"><br>玩家 · 在线排行</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/backup.png" width="100%" alt="备份"><br>备份 · 存档与服务端备份</td>
+    <td align="center" width="50%"><img src="docs/images/files.png" width="100%" alt="文件管理"><br>文件管理</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/settings.png" width="100%" alt="设置"><br>面板设置</td>
+    <td align="center" width="50%"><img src="docs/images/server.png" width="100%" alt="服务端"><br>服务端 · 版本与升级</td>
   </tr>
 </table>
 
@@ -242,14 +256,28 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 
 <table>
   <tr>
-    <td align="center" colspan="2"><img src="docs/images/home.png" width="90%" alt="Home"><br>Home · Server overview</td>
+    <td align="center" width="50%"><img src="docs/images/home.png" width="100%" alt="Home"><br>Home · Server overview</td>
+    <td align="center" width="50%"><img src="docs/images/overview.png" width="100%" alt="Server overview"><br>Server overview</td>
   </tr>
   <tr>
-    <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="Library: plugins and resources"><br>Library · Plugins &amp; resources</td>
     <td align="center" width="50%"><img src="docs/images/console.jpg" width="100%" alt="Console"><br>Console · Live logs &amp; quick commands</td>
+    <td align="center" width="50%"><img src="docs/images/quick-start.jpg" width="100%" alt="Quick Setup"><br>Quick Setup · Guided server creation</td>
   </tr>
   <tr>
-    <td align="center" colspan="2"><img src="docs/images/quick-start.jpg" width="50%" alt="Quick Setup"><br>Quick Setup · Guided server creation</td>
+    <td align="center" width="50%"><img src="docs/images/monitor.png" width="100%" alt="Monitor"><br>Monitor · All servers online status</td>
+    <td align="center" width="50%"><img src="docs/images/downloads.png" width="100%" alt="Downloads"><br>Downloads · Server package management</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/storage-library.png" width="100%" alt="Library"><br>Library · Plugins &amp; resources</td>
+    <td align="center" width="50%"><img src="docs/images/players.png" width="100%" alt="Players"><br>Players · Online-time ranking</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/backup.png" width="100%" alt="Backups"><br>Backups · World &amp; server</td>
+    <td align="center" width="50%"><img src="docs/images/files.png" width="100%" alt="File Manager"><br>File Manager</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/settings.png" width="100%" alt="Settings"><br>Panel settings</td>
+    <td align="center" width="50%"><img src="docs/images/server.png" width="100%" alt="Server"><br>Server · Version &amp; upgrade</td>
   </tr>
 </table>
 
