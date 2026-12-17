@@ -87,7 +87,7 @@
 - **两种视图**：树冠版（含树叶/植被）与地表版（过滤树叶、树干、花草，露出地面与水域）；鼠标移到图上，右上角坐标牌实时显示 `X … Z …`，支持滚轮缩放、按住拖动平移。
 - **备份切换 / 导出**：下拉切换历史完整备份（已缓存秒开），支持「重新生成」与导出 PNG；备份完成后自动预生成，缓存份数跟备份保留份数一致。
 - **面向未来**：新方块三层配色（内置精确表 → 族规则 → 稳定近似色）+ 未识别方块提示；颜色不理想可在 `~/.celfnow_panel_map_colors.json` 覆盖（支持 `*` 通配，改完自动重建缓存）；新群系不影响出图。
-- 详细说明：[新方块与群系适配说明](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases/download/beta_1.6.0/CelfnowPanel-v1.6.0-Map-Guide.md) · [更新报告](docs/更新报告-v1.6.0.md)
+- 详细说明：[地图适配说明](docs/地图新方块与群系适配说明-20261217.md) · [更新说明](docs/更新说明-v1.6.0.md) · [安全审查](docs/安全审查-20261217更新.md) · [更新报告](docs/更新报告-v1.6.0.md)
 
 ### 截图
 
@@ -135,7 +135,7 @@
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
-> 本版更新内容见 [更新报告 v1.6.0](docs/更新报告-v1.6.0.md)（新增地图页、侧边栏自适应、切页残影修复、全面测试报告修复、地图配色面向未来、安全加固）。
+> 本版更新内容见 [更新报告 v1.6.0](docs/更新报告-v1.6.0.md)（新增地图页、侧边栏自适应、切页残影修复、全面测试报告修复、地图配色面向未来、安全加固）；详细文档：[更新说明](docs/更新说明-v1.6.0.md) · [安全审查](docs/安全审查-20261217更新.md) · [地图适配说明](docs/地图新方块与群系适配说明-20261217.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
@@ -302,7 +302,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 - **Two views**: Canopy (leaves & vegetation) and Surface (terrain & water); the on-map coordinate badge shows `X … Z …` live, with scroll-wheel zoom and drag-to-pan.
 - **Backup switching / export**: pick older full backups from the dropdown (cached ones open instantly), regenerate, or export PNG; new backups are pre-rendered automatically, and map caches follow the backup retention count.
 - **Future-proof**: three-layer block colours (built-in exact table → family rules → stable fallback) with unknown-block notices; override colours in `~/.celfnow_panel_map_colors.json` (wildcards supported, cache rebuilds automatically); new biomes don't break the map.
-- Details: [Map Guide](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases/download/beta_1.6.0/CelfnowPanel-v1.6.0-Map-Guide.md) · [Release Notes](docs/更新报告-v1.6.0.md)
+- Details: [Map Guide](docs/地图新方块与群系适配说明-20261217.md) · [Changelog](docs/更新说明-v1.6.0.md) · [Security Review](docs/安全审查-20261217更新.md) · [Release Notes](docs/更新报告-v1.6.0.md)
 
 ### Screenshots
 
@@ -350,7 +350,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
-> What's new in this release: [Release Notes v1.6.0](docs/更新报告-v1.6.0.md) (map page, adaptive sidebar, page-switch ghosting fix, test-report fixes, future-block map palettes, security hardening; Chinese).
+> What's new in this release: [Release Notes v1.6.0](docs/更新报告-v1.6.0.md) (map page, adaptive sidebar, page-switch ghosting fix, test-report fixes, future-block map palettes, security hardening; Chinese). Docs: [Changelog](docs/更新说明-v1.6.0.md) · [Security Review](docs/安全审查-20261217更新.md) · [Map Guide](docs/地图新方块与群系适配说明-20261217.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
