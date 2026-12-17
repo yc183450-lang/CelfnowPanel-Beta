@@ -74,6 +74,21 @@
   </tr>
 </table>
 
+### 地图：把存档备份画成服务器俯视图（v1.6.0 新增）
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="地图 · 树冠版"><br>地图 · 树冠版（树叶与植被）</td>
+    <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="地图 · 地表版"><br>地图 · 地表版（露出地面与水域）</td>
+  </tr>
+</table>
+
+- **只读备份**：直接读最近一次完整存档备份（Bedrock LevelDB + 子区块 v9），**不动正在运行的服务器**；不需要 Java、插件、浏览器。
+- **两种视图**：树冠版（含树叶/植被）与地表版（过滤树叶、树干、花草，露出地面与水域）；鼠标移到图上，右上角坐标牌实时显示 `X … Z …`，支持滚轮缩放、按住拖动平移。
+- **备份切换 / 导出**：下拉切换历史完整备份（已缓存秒开），支持「重新生成」与导出 PNG；备份完成后自动预生成，缓存份数跟备份保留份数一致。
+- **面向未来**：新方块三层配色（内置精确表 → 族规则 → 稳定近似色）+ 未识别方块提示；颜色不理想可在 `~/.celfnow_panel_map_colors.json` 覆盖（支持 `*` 通配，改完自动重建缓存）；新群系不影响出图。
+- 详细说明：[新方块与群系适配说明](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases/download/beta_1.6.0/CelfnowPanel-v1.6.0-Map-Guide.md) · [更新报告](docs/更新报告-v1.6.0.md)
+
 ### 截图
 
 <table>
@@ -273,6 +288,21 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
     <td><b>Adaptive Layout</b><br>Sidebar goes compact on small windows and scales up on large / fullscreen windows — no scrollbars</td>
   </tr>
 </table>
+
+### Map: turn a world backup into a top-down server map (new in v1.6.0)
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="Map · Canopy view"><br>Map · Canopy view (leaves &amp; vegetation)</td>
+    <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="Map · Surface view"><br>Map · Surface view (terrain &amp; water)</td>
+  </tr>
+</table>
+
+- **Read-only backup**: reads the latest full world backup (Bedrock LevelDB + subchunk v9) — the running server is never touched; no Java, plugins, or browser needed.
+- **Two views**: Canopy (leaves & vegetation) and Surface (terrain & water); the on-map coordinate badge shows `X … Z …` live, with scroll-wheel zoom and drag-to-pan.
+- **Backup switching / export**: pick older full backups from the dropdown (cached ones open instantly), regenerate, or export PNG; new backups are pre-rendered automatically, and map caches follow the backup retention count.
+- **Future-proof**: three-layer block colours (built-in exact table → family rules → stable fallback) with unknown-block notices; override colours in `~/.celfnow_panel_map_colors.json` (wildcards supported, cache rebuilds automatically); new biomes don't break the map.
+- Details: [Map Guide](https://github.com/yc183450-lang/CelfnowPanel-Beta/releases/download/beta_1.6.0/CelfnowPanel-v1.6.0-Map-Guide.md) · [Release Notes](docs/更新报告-v1.6.0.md)
 
 ### Screenshots
 
