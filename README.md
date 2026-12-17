@@ -140,6 +140,9 @@
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
 
+> [!IMPORTANT]
+> **本仓库与 Release 只发布可执行文件和文档，不提供、也不会上传源代码或源码包。** 源码仅保存在开发者本地。
+
 #### Linux 版安装
 
 Linux 版是**单文件可执行程序**：不用安装、不需要 root，也不依赖系统里的 Python / Qt / Node —— Qt6 运行时已经打包在文件内部。
@@ -354,6 +357,9 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
+
+> [!IMPORTANT]
+> **This repository and its Releases ship executables and documentation only — source code and source archives are not published or uploaded.** The source code stays on the developer's machine.
 
 #### Linux Installation
 
