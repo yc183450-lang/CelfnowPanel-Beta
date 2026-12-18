@@ -78,7 +78,7 @@
   </tr>
   <tr>
     <td><b>统一滑条</b><br>备份 / 服务端 / 重启 / 监控 / 隧道 / 日志 / 引导等数字项全部换成可拖动滑条，点数值可精确输入</td>
-    <td><b>滑块切换</b><br>地图 / 地图设置及所有分段控件文字随滑块渐变、滑到位再换内容，不再闪字错位</td>
+    <td><b>滑块切换</b><br>地图 / 地图设置及所有分段控件文字随滑块渐变、滑到位再换内容；顶部说明统一、按钮区固定宽度，切换不再上下跳</td>
   </tr>
 </table>
 
@@ -105,7 +105,7 @@
 - **每服务器地图设置**：启用开关；显示范围（全图 / 出生点半径 64–16384 格 / 自定义矩形，全部滑条）；性能档（轻量 / 均衡 / 精细 / 自定义）；采样精度 1 / 2 / 4 格每点；CPU 占用上限 0–100%；内存上限最高 64 GB；概览 512–4096 px；瓦片缓存最高 16 GB；服务器运行中「提醒确认（默认，确认后自动压到 CPU ≤50%）/ 禁止生成 / 允许」。
 - **读档与内存**：真实备份（43,008 列）读档 0.45 秒、生成约 1.0–1.1 秒；合成 2048² 读档 2.47 秒 / 进程 RSS 约 71 MB（旧版报告 133.6 秒 / 2.56 GB）；合成 4096² 读档约 10 秒 / RSS 约 177 MB（旧版 MemoryError）。真实密集世界会更高，可用显示范围 / 采样 / 内存上限 / 轻量档控制。
 - **修复 F-01 缺块**：WAL 的 FIRST / MIDDLE / LAST 片段会拼回；缺块时地图页提示「缺块 N 个（地图可能不完整）」并在悬停里给示例坐标；读档分阶段进度 + 取消。
-- **滑块切换闪动修复**：文字颜色随橙色块渐变、内容等滑块到位后再切，不再出现文字先变黑/发虚、内容先切走；连点、动画中改窗口尺寸也处理了。对比：[修复前后](docs/images/seg-switch-before-after.png) · [演示视频](docs/videos/seg-switch-fixed-v1.7.1.mp4)。
+- **滑块切换闪动 + 页头稳定修复**：文字颜色随橙色块渐变、内容等滑块到位后再切，不再出现文字先变黑/发虚、内容先切走；连点、动画中改窗口尺寸也处理了。**地图 / 地图设置共用同一句顶部说明 + 右上角按钮区固定宽度**，各窗口宽度下说明换行数一致，窄窗口切换不再上下跳（21:15 录屏）。对比：[动画修复](docs/images/seg-switch-before-after.png) · [页头修复](docs/images/header-stable-before-after.png) · [演示视频](docs/videos/seg-switch-fixed-v1.7.1.mp4)。
 - **升级说明**：1.6.x 旧整图缓存首次打开提示重建一次（不自动跑）；1.7.0 的 v2 缓存与 1.7.1 通用，不用重建；旧「自动生成地图」开关已移除。
 - 详细文档：[更新报告 v1.7.1](docs/更新报告-v1.7.1.md) · [更新说明 v1.7.1](docs/更新说明-v1.7.1.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [安全审查](docs/安全审查-v1.7.1更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)
 
@@ -168,7 +168,7 @@
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
-> 本版更新内容见 [更新报告 v1.7.1](docs/更新报告-v1.7.1.md)（地图/地图设置同页滑块切换；全面板数字项统一滑条；滑块切换闪动修复；地图重做与 F-01 缺块修复延续）；详细文档：[更新说明](docs/更新说明-v1.7.1.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [安全审查](docs/安全审查-v1.7.1更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
+> 本版更新内容见 [更新报告 v1.7.1](docs/更新报告-v1.7.1.md)（地图/地图设置同页滑块切换；全面板数字项统一滑条；滑块切换闪动 + 页头稳定修复；地图重做与 F-01 缺块修复延续）；详细文档：[更新说明](docs/更新说明-v1.7.1.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [安全审查](docs/安全审查-v1.7.1更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
@@ -329,7 +329,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
   </tr>
   <tr>
     <td><b>Unified Sliders</b><br>Backup / server / restart / monitor / tunnel / log / guide numeric fields are all draggable sliders with click-to-type values</td>
-    <td><b>Slider Switch</b><br>Map tabs and every segmented control blend label colours with the thumb and switch content only when it lands — no flicker or overlap</td>
+    <td><b>Slider Switch</b><br>Map tabs and every segmented control blend label colours with the thumb and switch content only when it lands; shared header text + fixed action area keep the header stable</td>
   </tr>
 </table>
 
@@ -356,7 +356,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 - **Per-server map settings**: enable toggle; display range (whole world / spawn radius 64–16384 / custom rectangle, all sliders); presets (Light / Balanced / Detailed / Custom); sampling 1 / 2 / 4 blocks per point; CPU cap 0–100%; memory cap up to 64 GB; overview 512–4096 px; tile cache up to 16 GB; when the server is running: Ask (default, auto-throttles to ≤50% CPU) / Block / Allow.
 - **Reads & memory**: real 43,008-column backup reads in 0.45 s / generates in ~1.0–1.1 s; synthetic 2048² reads in 2.47 s with ~71 MB RSS (old report: 133.6 s / 2.56 GB); synthetic 4096² reads in ~10 s with ~177 MB RSS (old: MemoryError). Dense real worlds are heavier — tune range / sampling / memory cap / Light preset.
 - **F-01 missing chunks fixed**: FIRST / MIDDLE / LAST WAL fragments are reassembled; missing chunks are reported on the map page with example coordinates; staged progress + cancel.
-- **Segmented switch flicker fixed**: label colours now blend with the sliding thumb, and content switches only after the thumb arrives — no more dark-on-dark labels or content jumping ahead; rapid clicks and mid-animation resizes are handled. [Before/after](docs/images/seg-switch-before-after.png) · [Demo video](docs/videos/seg-switch-fixed-v1.7.1.mp4).
+- **Segmented switch flicker + header stability fixed**: label colours now blend with the sliding thumb, and content switches only after the thumb arrives — no more dark-on-dark labels or content jumping ahead; rapid clicks and mid-animation resizes are handled. **Map and Map settings share one subtitle, and the top-right action area keeps a fixed width**, so the header never changes height or moves the tabs when switching at any window size. [Animation before/after](docs/images/seg-switch-before-after.png) · [Header before/after](docs/images/header-stable-before-after.png) · [Demo video](docs/videos/seg-switch-fixed-v1.7.1.mp4).
 - **Upgrade note**: 1.6.x full-image caches are no longer used (regenerate once); 1.7.0 v2 caches work as-is in 1.7.1; the old auto-generate switch has been removed.
 - Docs: [Release Notes v1.7.1](docs/更新报告-v1.7.1.md) · [Changelog v1.7.1](docs/更新说明-v1.7.1.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md) · [Security Review](docs/安全审查-v1.7.1更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json)
 
@@ -419,7 +419,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
-> What's new in this release: [Release Notes v1.7.1](docs/更新报告-v1.7.1.md) (Map / Map settings on one page; all numeric fields unified as sliders; segmented-switch flicker fix; carries the map rework and F-01 missing-chunk fix; Chinese). Docs: [Changelog](docs/更新说明-v1.7.1.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md) · [Security Review](docs/安全审查-v1.7.1更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
+> What's new in this release: [Release Notes v1.7.1](docs/更新报告-v1.7.1.md) (Map / Map settings on one page; all numeric fields unified as sliders; segmented-switch flicker + header stability fixes; carries the map rework and F-01 missing-chunk fix; Chinese). Docs: [Changelog](docs/更新说明-v1.7.1.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md) · [Security Review](docs/安全审查-v1.7.1更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
