@@ -65,7 +65,7 @@
     <td><b>日志合并</b><br>把多份日志合成一份，排查问题更省事</td>
   </tr>
   <tr>
-    <td><b>地图</b><br>只读存档备份的俯视图：手动点按钮生成；模糊概览 + 放大后按需瓦片；支持新方块与颜色覆盖</td>
+    <td><b>地图</b><br>只读存档备份的俯视图：手动点按钮生成；模糊概览 + 放大后按需瓦片；地图/地图设置同页滑块切换；支持新方块与颜色覆盖</td>
     <td><b>内网穿透</b><br>内置 OpenFrp / 樱花 / 自建 frps，令牌加密保存、不写进配置文件</td>
   </tr>
   <tr>
@@ -73,34 +73,54 @@
     <td><b>自适应布局</b><br>侧边栏小窗口紧凑、大窗口与全屏自动放大，不出现滚动条</td>
   </tr>
   <tr>
-    <td><b>地图设置</b><br>每台服务器单独限制显示范围、采样精度、CPU / 内存 / 瓦片缓存与服务器运行策略</td>
+    <td><b>地图设置</b><br>每台服务器单独限制显示范围、采样精度、CPU / 内存 / 瓦片缓存与服务器运行策略；地图 / 地图设置顶部滑块切换</td>
     <td><b>按需渲染</b><br>只生成模糊概览；放大后只渲染视口内清晰瓦片，不再一次渲染整张大图</td>
+  </tr>
+  <tr>
+    <td><b>统一滑条</b><br>备份 / 服务端 / 重启 / 监控 / 隧道 / 日志 / 引导等数字项全部换成可拖动滑条，点数值可精确输入</td>
+    <td><b>滑块切换</b><br>地图 / 地图设置及所有分段控件文字随滑块渐变、滑到位再换内容，不再闪字错位</td>
   </tr>
 </table>
 
-### 地图：手动生成 · 模糊概览 · 放大按需瓦片（v1.7.0 重做）
+### 地图：手动生成 · 模糊概览 · 放大按需瓦片 · 同页滑块切换（v1.7.1）
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="地图 · 树冠版"><br>地图 · 树冠版（概览 + 放大后的清晰瓦片）</td>
+    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="地图 · 树冠版"><br>地图 · 树冠版（顶部「地图 | 地图设置」滑块切换 + 概览 + 放大后的清晰瓦片）</td>
     <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="地图 · 地表版"><br>地图 · 地表版（露出地面与水域）</td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/images/map-cta.png" width="100%" alt="生成地图"><br>只有点地图区域正中间的「生成地图」才会读取/渲染</td>
-    <td align="center" width="50%"><img src="docs/images/map-settings.png" width="100%" alt="地图设置"><br>地图设置 · 每服务器独立：显示范围 / 性能档 / 自定义高档 / 运行策略</td>
+    <td align="center" width="50%"><img src="docs/images/map-settings.png" width="100%" alt="地图设置"><br>地图设置 · 和地图同一页滑块切换；性能档 / 滑条 / 自定义高档</td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="docs/images/map-tiles.png" width="86%" alt="放大后按需加载清晰瓦片"><br>放大后只渲染视口内的 256×256 清晰瓦片（图为合成测试世界示意）</td>
+    <td align="center" width="50%"><img src="docs/images/map-settings-scope.png" width="100%" alt="显示范围滑条"><br>显示范围 · 半径 / 矩形坐标全部用滑条（点数值可精确输入）</td>
+    <td align="center" width="50%"><img src="docs/images/map-tiles.png" width="100%" alt="放大后按需加载清晰瓦片"><br>放大后只渲染视口内的 256×256 清晰瓦片（合成测试世界示意）</td>
   </tr>
 </table>
 
+- **地图 / 地图设置同一页滑块切换**：顶部 `地图 | 地图设置`（和「树冠版 / 地表版」同一套滑块）；点「地图设置」不再整页跳走，保存并应用后切回地图；地图专属工具单独一行，980 窄窗口也不挤。
 - **完全手动、居中按钮**：备份完成、打开地图页、切换备份、改配色都不会自动开始；只有点地图区域正中间的「生成地图」（或右上角「重新生成」）才读取存档。生成中可看进度 / 预计剩余时间并随时取消。
 - **不再一次渲染整张大图**：生成时只写紧凑表面数据（每列 8 字节）和低清模糊概览（长边 512 / 1024 / 2048 / 4096 可选）；放大后才按需渲染视口内的 256×256 清晰瓦片（单张约 56–61 ms，内存 + 磁盘缓存，超限按最久未用清理）。未加载区域继续显示模糊概览。
-- **每服务器地图设置**：启用开关；显示范围（全图 / 出生点半径 64–16384 格 / 自定义矩形）；性能档（轻量 / 均衡 / 精细 / 自定义）；采样精度 1 / 2 / 4 格每点；CPU 占用上限 0–100%；内存上限最高 64 GB；概览 512–4096 px；瓦片缓存最高 16 GB；服务器运行中「提醒确认（默认，确认后自动压到 CPU ≤50%）/ 禁止生成 / 允许」。
-- **读档与内存**：真实备份（43,008 列）读档 0.45 秒、生成 1.09 秒；合成 2048² 读档 2.47 秒 / 进程 RSS 约 71 MB（旧版报告 133.6 秒 / 2.56 GB）；合成 4096² 读档约 10 秒 / RSS 约 177 MB（旧版 MemoryError）。真实密集世界会更高，可用显示范围 / 采样 / 内存上限 / 轻量档控制。
+- **每服务器地图设置**：启用开关；显示范围（全图 / 出生点半径 64–16384 格 / 自定义矩形，全部滑条）；性能档（轻量 / 均衡 / 精细 / 自定义）；采样精度 1 / 2 / 4 格每点；CPU 占用上限 0–100%；内存上限最高 64 GB；概览 512–4096 px；瓦片缓存最高 16 GB；服务器运行中「提醒确认（默认，确认后自动压到 CPU ≤50%）/ 禁止生成 / 允许」。
+- **读档与内存**：真实备份（43,008 列）读档 0.45 秒、生成约 1.0–1.1 秒；合成 2048² 读档 2.47 秒 / 进程 RSS 约 71 MB（旧版报告 133.6 秒 / 2.56 GB）；合成 4096² 读档约 10 秒 / RSS 约 177 MB（旧版 MemoryError）。真实密集世界会更高，可用显示范围 / 采样 / 内存上限 / 轻量档控制。
 - **修复 F-01 缺块**：WAL 的 FIRST / MIDDLE / LAST 片段会拼回；缺块时地图页提示「缺块 N 个（地图可能不完整）」并在悬停里给示例坐标；读档分阶段进度 + 取消。
-- **升级说明**：旧版整图缓存不再使用，打开地图页会提示「地图缓存需要按新版本重新生成」，点一次按钮即可；旧「自动生成地图」开关已移除。
-- 详细文档：[更新报告 v1.7.0](docs/更新报告-v1.7.0.md) · [更新说明 v1.7.0](docs/更新说明-v1.7.0.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.0.md) · [安全审查](docs/安全审查-v1.7.0更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)
+- **滑块切换闪动修复**：文字颜色随橙色块渐变、内容等滑块到位后再切，不再出现文字先变黑/发虚、内容先切走；连点、动画中改窗口尺寸也处理了。对比：[修复前后](docs/images/seg-switch-before-after.png) · [演示视频](docs/videos/seg-switch-fixed-v1.7.1.mp4)。
+- **升级说明**：1.6.x 旧整图缓存首次打开提示重建一次（不自动跑）；1.7.0 的 v2 缓存与 1.7.1 通用，不用重建；旧「自动生成地图」开关已移除。
+- 详细文档：[更新报告 v1.7.1](docs/更新报告-v1.7.1.md) · [更新说明 v1.7.1](docs/更新说明-v1.7.1.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [安全审查](docs/安全审查-v1.7.1更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)
+
+### 统一滑条：全面板数字项都改成可拖动滑条（v1.7.1）
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/sliders-backup.png" width="100%" alt="备份设置滑条"><br>备份设置 · 备份间隔 / 保留份数 / 智能保留 / 停服提醒 / 压缩等级 / 线程</td>
+    <td align="center" width="50%"><img src="docs/images/sliders-server.png" width="100%" alt="服务端设置滑条"><br>服务端设置 · 20 个数字项（含端口 / 视距 / 大范围 / 小数）</td>
+  </tr>
+</table>
+
+- 原来点上下箭头或滚轮调的数字框，统一换成**拖动滑条 + 点右侧数值精确输入**：备份设置、服务端设置 20 项、定时重启、网络监控、日志保留天数、内网穿透端口、欢迎延迟、开服引导。
+- 小范围线性；端口/大范围（1–65535、视口 5–21 亿等）用三次方映射；矩形坐标用跨 0 三次方映射（越靠中间越精细，±3000 万）；特殊值（0=不限/自动/一直保留/不提醒）保留。
+- 更多页面截图：`docs/images/sliders-*.png`（重启、网络监控、内网穿透、引导、欢迎等）；细节见 [更新说明 v1.7.1](docs/更新说明-v1.7.1.md)。
 
 ### 截图
 
@@ -148,7 +168,7 @@
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
-> 本版更新内容见 [更新报告 v1.7.0](docs/更新报告-v1.7.0.md)（地图重做：手动生成 + 居中按钮 + 模糊概览 + 按需瓦片 + 每服务器地图设置；F-01 缺块修复；读档/内存优化）；详细文档：[更新说明](docs/更新说明-v1.7.0.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.0.md) · [安全审查](docs/安全审查-v1.7.0更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
+> 本版更新内容见 [更新报告 v1.7.1](docs/更新报告-v1.7.1.md)（地图/地图设置同页滑块切换；全面板数字项统一滑条；滑块切换闪动修复；地图重做与 F-01 缺块修复延续）；详细文档：[更新说明](docs/更新说明-v1.7.1.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [安全审查](docs/安全审查-v1.7.1更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
@@ -164,13 +184,13 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 2. 给文件加上执行权限：
 
    ```bash
-   chmod +x CelfnowPanel1.7.0Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.1Linux.celfnowpanel
    ```
 
 3. 在终端里运行：
 
    ```bash
-   ./CelfnowPanel1.7.0Linux.celfnowpanel
+   ./CelfnowPanel1.7.1Linux.celfnowpanel
    ```
 
 4. 首次启动会让你选「默认存储区」（默认 `~/CelfnowPanel`），确认后自动生成 `servers`、`downloads`、`library`、`backups`、`logs` 五个目录。
@@ -193,7 +213,7 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 Type=Application
 Name=Celfnow Panel
 Comment=橙风面板 · Minecraft 服务器管理面板
-Exec=/home/你的用户名/CelfnowPanel1.7.0Linux.celfnowpanel
+Exec=/home/你的用户名/CelfnowPanel1.7.1Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -296,7 +316,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
     <td><b>Log Merger</b><br>Merge multiple logs into one for easier troubleshooting</td>
   </tr>
   <tr>
-    <td><b>Map</b><br>Read-only top-down view of a world backup — manual button only, blurry overview + on-demand zoom tiles, future-block &amp; color-override support</td>
+    <td><b>Map</b><br>Read-only top-down view of a world backup — manual button only, blurry overview + on-demand zoom tiles, in-page Map/Map settings switch, future-block &amp; color-override support</td>
     <td><b>Tunneling</b><br>Built-in OpenFrp / Sakura / self-hosted frps; tokens encrypted and never written into the config file</td>
   </tr>
   <tr>
@@ -304,34 +324,54 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
     <td><b>Adaptive Layout</b><br>Sidebar goes compact on small windows and scales up on large / fullscreen windows — no scrollbars</td>
   </tr>
   <tr>
-    <td><b>Map Settings</b><br>Per-server limits: display range, sampling, CPU / memory / tile cache and what happens while the server is running</td>
+    <td><b>Map Settings</b><br>Per-server limits: display range, sampling, CPU / memory / tile cache and what happens while the server is running; Map / Map settings switch on the same page</td>
     <td><b>On-demand Rendering</b><br>Only a blurry overview is generated; zooming renders just the visible sharp tiles — never one huge image</td>
+  </tr>
+  <tr>
+    <td><b>Unified Sliders</b><br>Backup / server / restart / monitor / tunnel / log / guide numeric fields are all draggable sliders with click-to-type values</td>
+    <td><b>Slider Switch</b><br>Map tabs and every segmented control blend label colours with the thumb and switch content only when it lands — no flicker or overlap</td>
   </tr>
 </table>
 
-### Map: manual generate · blurry overview · on-demand zoom tiles (reworked in v1.7.0)
+### Map: manual generate · blurry overview · on-demand zoom tiles · in-page tab switch (v1.7.1)
 
 <table>
   <tr>
-    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="Map · Canopy view"><br>Map · Canopy view (overview + sharp tiles when zoomed in)</td>
+    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="Map · Canopy view"><br>Map · Canopy view (top “Map | Map settings” slider switch, overview + sharp tiles)</td>
     <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="Map · Surface view"><br>Map · Surface view (terrain &amp; water)</td>
   </tr>
   <tr>
     <td align="center" width="50%"><img src="docs/images/map-cta.png" width="100%" alt="Generate map"><br>Nothing runs until you click the centred “Generate map” button</td>
-    <td align="center" width="50%"><img src="docs/images/map-settings.png" width="100%" alt="Map settings"><br>Map settings · per-server range / presets / custom high limits / running policy</td>
+    <td align="center" width="50%"><img src="docs/images/map-settings.png" width="100%" alt="Map settings"><br>Map settings · same-page slider switch; presets / sliders / custom high limits</td>
   </tr>
   <tr>
-    <td colspan="2" align="center"><img src="docs/images/map-tiles.png" width="86%" alt="On-demand sharp tiles when zoomed in"><br>When zoomed in, only visible 256×256 tiles are rendered on demand (synthetic test world)</td>
+    <td align="center" width="50%"><img src="docs/images/map-settings-scope.png" width="100%" alt="Display range sliders"><br>Display range · radius &amp; rectangle coordinates are all sliders (click a value to type exactly)</td>
+    <td align="center" width="50%"><img src="docs/images/map-tiles.png" width="100%" alt="On-demand sharp tiles when zoomed in"><br>When zoomed in, only visible 256×256 tiles are rendered on demand (synthetic test world)</td>
   </tr>
 </table>
 
+- **Map / Map settings on one page**: top `Map | Map settings` slider switch (same Segmented control as Canopy / Surface); no more full-page jump; clicking “Save & apply” returns to the map. Map-only tools sit on their own row, so the 980px layout stays readable.
 - **Manual only, centred button**: no auto-generation on backup completion, opening the page, switching backups or palette changes; only clicking the centred “Generate map” (or “Regenerate” top-right) reads the backup. Progress / ETA + cancel while running.
 - **Never renders one huge image**: generation writes compact surface data (8 bytes per column) + a low-res blurry overview (512 / 1024 / 2048 / 4096 px longest side); when zoomed in, only visible 256×256 tiles are rendered on demand (~56–61 ms each, memory + disk LRU cache). Unloaded areas keep the blurry overview.
-- **Per-server map settings**: enable toggle; display range (whole world / spawn radius 64–16384 / custom rectangle); presets (Light / Balanced / Detailed / Custom); sampling 1 / 2 / 4 blocks per point; CPU cap 0–100%; memory cap up to 64 GB; overview 512–4096 px; tile cache up to 16 GB; when the server is running: Ask (default, auto-throttles to ≤50% CPU) / Block / Allow.
-- **Reads & memory**: a real 43,008-column backup reads in 0.45 s and generates in 1.09 s; synthetic 2048² reads in 2.47 s with ~71 MB RSS (old report: 133.6 s / 2.56 GB); synthetic 4096² reads in ~10 s with ~177 MB RSS (old: MemoryError). Dense real worlds are heavier — tune range / sampling / memory cap / Light preset.
+- **Per-server map settings**: enable toggle; display range (whole world / spawn radius 64–16384 / custom rectangle, all sliders); presets (Light / Balanced / Detailed / Custom); sampling 1 / 2 / 4 blocks per point; CPU cap 0–100%; memory cap up to 64 GB; overview 512–4096 px; tile cache up to 16 GB; when the server is running: Ask (default, auto-throttles to ≤50% CPU) / Block / Allow.
+- **Reads & memory**: real 43,008-column backup reads in 0.45 s / generates in ~1.0–1.1 s; synthetic 2048² reads in 2.47 s with ~71 MB RSS (old report: 133.6 s / 2.56 GB); synthetic 4096² reads in ~10 s with ~177 MB RSS (old: MemoryError). Dense real worlds are heavier — tune range / sampling / memory cap / Light preset.
 - **F-01 missing chunks fixed**: FIRST / MIDDLE / LAST WAL fragments are reassembled; missing chunks are reported on the map page with example coordinates; staged progress + cancel.
-- **Upgrade note**: old full-image caches are no longer used; the map page asks to regenerate once; the old auto-generate switch has been removed.
-- Docs: [Release Notes v1.7.0](docs/更新报告-v1.7.0.md) · [Changelog v1.7.0](docs/更新说明-v1.7.0.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.0.md) · [Security Review](docs/安全审查-v1.7.0更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json)
+- **Segmented switch flicker fixed**: label colours now blend with the sliding thumb, and content switches only after the thumb arrives — no more dark-on-dark labels or content jumping ahead; rapid clicks and mid-animation resizes are handled. [Before/after](docs/images/seg-switch-before-after.png) · [Demo video](docs/videos/seg-switch-fixed-v1.7.1.mp4).
+- **Upgrade note**: 1.6.x full-image caches are no longer used (regenerate once); 1.7.0 v2 caches work as-is in 1.7.1; the old auto-generate switch has been removed.
+- Docs: [Release Notes v1.7.1](docs/更新报告-v1.7.1.md) · [Changelog v1.7.1](docs/更新说明-v1.7.1.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md) · [Security Review](docs/安全审查-v1.7.1更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json)
+
+### Unified sliders: every numeric field is now a draggable slider (v1.7.1)
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/sliders-backup.png" width="100%" alt="Backup settings sliders"><br>Backup settings · interval / keep count / smart keep / cold-backup warning / compression level / threads</td>
+    <td align="center" width="50%"><img src="docs/images/sliders-server.png" width="100%" alt="Server settings sliders"><br>Server settings · 20 numeric properties (ports, view distance, large ranges, decimals)</td>
+  </tr>
+</table>
+
+- Every old up/down-arrow or wheel numeric box is now a slider with a click-to-type value: backup settings, 20 server properties (ports / view distance / large ranges / decimals), restart schedule, network monitor, log retention days, tunnel ports, welcome delay and first-run guide.
+- Small ranges are linear; ports and large ranges (1–65535, view distance up to INT_MAX) use a cubic mapping; rectangle coordinates use a signed cubic mapping centred on 0 (fine near the centre, up to ±30,000,000); special values (0 = unlimited / auto / keep forever / no warning) are preserved.
+- More shots: `docs/images/sliders-*.png` (restart, network monitor, tunnel, guide, welcome…); details in [Changelog v1.7.1](docs/更新说明-v1.7.1.md).
 
 ### Screenshots
 
@@ -379,7 +419,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
-> What's new in this release: [Release Notes v1.7.0](docs/更新报告-v1.7.0.md) (map rework: manual generation, centred button, blurry overview, on-demand tiles, per-server map settings; F-01 missing-chunk fix; read/memory optimizations; Chinese). Docs: [Changelog](docs/更新说明-v1.7.0.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.0.md) · [Security Review](docs/安全审查-v1.7.0更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
+> What's new in this release: [Release Notes v1.7.1](docs/更新报告-v1.7.1.md) (Map / Map settings on one page; all numeric fields unified as sliders; segmented-switch flicker fix; carries the map rework and F-01 missing-chunk fix; Chinese). Docs: [Changelog](docs/更新说明-v1.7.1.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md) · [Security Review](docs/安全审查-v1.7.1更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
@@ -395,13 +435,13 @@ The Linux build is a **single self-contained executable**: no installer, no root
 2. Make it executable:
 
    ```bash
-   chmod +x CelfnowPanel1.7.0Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.1Linux.celfnowpanel
    ```
 
 3. Launch it from a terminal:
 
    ```bash
-   ./CelfnowPanel1.7.0Linux.celfnowpanel
+   ./CelfnowPanel1.7.1Linux.celfnowpanel
    ```
 
 4. On first launch you will be asked to choose a **default storage folder** (defaults to `~/CelfnowPanel`). The panel then creates `servers`, `downloads`, `library`, `backups` and `logs` inside it.
@@ -424,7 +464,7 @@ To add it to your application menu, create `~/.local/share/applications/celfnow-
 Type=Application
 Name=Celfnow Panel
 Comment=Minecraft server management panel
-Exec=/home/your-user/CelfnowPanel1.7.0Linux.celfnowpanel
+Exec=/home/your-user/CelfnowPanel1.7.1Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
