@@ -65,29 +65,42 @@
     <td><b>日志合并</b><br>把多份日志合成一份，排查问题更省事</td>
   </tr>
   <tr>
-    <td><b>地图</b><br>把存档备份画成服务器俯视图：树冠 / 地表两种视图，支持新方块与颜色覆盖</td>
+    <td><b>地图</b><br>只读存档备份的俯视图：手动点按钮生成；模糊概览 + 放大后按需瓦片；支持新方块与颜色覆盖</td>
     <td><b>内网穿透</b><br>内置 OpenFrp / 樱花 / 自建 frps，令牌加密保存、不写进配置文件</td>
   </tr>
   <tr>
     <td><b>控制台快捷命令</b><br>常用命令收成一行胶囊，可展开 / 收起，最小窗口也不挤</td>
     <td><b>自适应布局</b><br>侧边栏小窗口紧凑、大窗口与全屏自动放大，不出现滚动条</td>
   </tr>
-</table>
-
-### 地图：把存档备份画成服务器俯视图（v1.6.0 新增）
-
-<table>
   <tr>
-    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="地图 · 树冠版"><br>地图 · 树冠版（树叶与植被）</td>
-    <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="地图 · 地表版"><br>地图 · 地表版（露出地面与水域）</td>
+    <td><b>地图设置</b><br>每台服务器单独限制显示范围、采样精度、CPU / 内存 / 瓦片缓存与服务器运行策略</td>
+    <td><b>按需渲染</b><br>只生成模糊概览；放大后只渲染视口内清晰瓦片，不再一次渲染整张大图</td>
   </tr>
 </table>
 
-- **只读备份**：直接读最近一次完整存档备份（Bedrock LevelDB + 子区块 v9），**不动正在运行的服务器**；不需要 Java、插件、浏览器。
-- **两种视图**：树冠版（含树叶/植被）与地表版（过滤树叶、树干、花草，露出地面与水域）；鼠标移到图上，右上角坐标牌实时显示 `X … Z …`，支持滚轮缩放、按住拖动平移。
-- **备份切换 / 导出**：下拉切换历史完整备份（已缓存秒开），支持「重新生成」与导出 PNG；备份完成后自动预生成，缓存份数跟备份保留份数一致。
-- **面向未来**：新方块三层配色（内置精确表 → 族规则 → 稳定近似色）+ 未识别方块提示；颜色不理想可在 `~/.celfnow_panel_map_colors.json` 覆盖（支持 `*` 通配，改完自动重建缓存）；新群系不影响出图。
-- 详细说明：[地图适配说明](docs/地图新方块与群系适配说明-20261217.md) · [更新说明](docs/更新说明-v1.6.0.md) · [安全审查](docs/安全审查-20261217更新.md) · [更新报告](docs/更新报告-v1.6.0.md)
+### 地图：手动生成 · 模糊概览 · 放大按需瓦片（v1.7.0 重做）
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="地图 · 树冠版"><br>地图 · 树冠版（概览 + 放大后的清晰瓦片）</td>
+    <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="地图 · 地表版"><br>地图 · 地表版（露出地面与水域）</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/map-cta.png" width="100%" alt="生成地图"><br>只有点地图区域正中间的「生成地图」才会读取/渲染</td>
+    <td align="center" width="50%"><img src="docs/images/map-settings.png" width="100%" alt="地图设置"><br>地图设置 · 每服务器独立：显示范围 / 性能档 / 自定义高档 / 运行策略</td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/map-tiles.png" width="86%" alt="放大后按需加载清晰瓦片"><br>放大后只渲染视口内的 256×256 清晰瓦片（图为合成测试世界示意）</td>
+  </tr>
+</table>
+
+- **完全手动、居中按钮**：备份完成、打开地图页、切换备份、改配色都不会自动开始；只有点地图区域正中间的「生成地图」（或右上角「重新生成」）才读取存档。生成中可看进度 / 预计剩余时间并随时取消。
+- **不再一次渲染整张大图**：生成时只写紧凑表面数据（每列 8 字节）和低清模糊概览（长边 512 / 1024 / 2048 / 4096 可选）；放大后才按需渲染视口内的 256×256 清晰瓦片（单张约 56–61 ms，内存 + 磁盘缓存，超限按最久未用清理）。未加载区域继续显示模糊概览。
+- **每服务器地图设置**：启用开关；显示范围（全图 / 出生点半径 64–16384 格 / 自定义矩形）；性能档（轻量 / 均衡 / 精细 / 自定义）；采样精度 1 / 2 / 4 格每点；CPU 占用上限 0–100%；内存上限最高 64 GB；概览 512–4096 px；瓦片缓存最高 16 GB；服务器运行中「提醒确认（默认，确认后自动压到 CPU ≤50%）/ 禁止生成 / 允许」。
+- **读档与内存**：真实备份（43,008 列）读档 0.45 秒、生成 1.09 秒；合成 2048² 读档 2.47 秒 / 进程 RSS 约 71 MB（旧版报告 133.6 秒 / 2.56 GB）；合成 4096² 读档约 10 秒 / RSS 约 177 MB（旧版 MemoryError）。真实密集世界会更高，可用显示范围 / 采样 / 内存上限 / 轻量档控制。
+- **修复 F-01 缺块**：WAL 的 FIRST / MIDDLE / LAST 片段会拼回；缺块时地图页提示「缺块 N 个（地图可能不完整）」并在悬停里给示例坐标；读档分阶段进度 + 取消。
+- **升级说明**：旧版整图缓存不再使用，打开地图页会提示「地图缓存需要按新版本重新生成」，点一次按钮即可；旧「自动生成地图」开关已移除。
+- 详细文档：[更新报告 v1.7.0](docs/更新报告-v1.7.0.md) · [更新说明 v1.7.0](docs/更新说明-v1.7.0.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.0.md) · [安全审查](docs/安全审查-v1.7.0更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)
 
 ### 截图
 
@@ -135,7 +148,7 @@
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
-> 本版更新内容见 [更新报告 v1.6.0](docs/更新报告-v1.6.0.md)（新增地图页、侧边栏自适应、切页残影修复、全面测试报告修复、地图配色面向未来、安全加固）；详细文档：[更新说明](docs/更新说明-v1.6.0.md) · [安全审查](docs/安全审查-20261217更新.md) · [地图适配说明](docs/地图新方块与群系适配说明-20261217.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
+> 本版更新内容见 [更新报告 v1.7.0](docs/更新报告-v1.7.0.md)（地图重做：手动生成 + 居中按钮 + 模糊概览 + 按需瓦片 + 每服务器地图设置；F-01 缺块修复；读档/内存优化）；详细文档：[更新说明](docs/更新说明-v1.7.0.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.0.md) · [安全审查](docs/安全审查-v1.7.0更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
@@ -151,13 +164,13 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 2. 给文件加上执行权限：
 
    ```bash
-   chmod +x CelfnowPanel1.6.0Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.0Linux.celfnowpanel
    ```
 
 3. 在终端里运行：
 
    ```bash
-   ./CelfnowPanel1.6.0Linux.celfnowpanel
+   ./CelfnowPanel1.7.0Linux.celfnowpanel
    ```
 
 4. 首次启动会让你选「默认存储区」（默认 `~/CelfnowPanel`），确认后自动生成 `servers`、`downloads`、`library`、`backups`、`logs` 五个目录。
@@ -180,7 +193,7 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 Type=Application
 Name=Celfnow Panel
 Comment=橙风面板 · Minecraft 服务器管理面板
-Exec=/home/你的用户名/CelfnowPanel1.6.0Linux.celfnowpanel
+Exec=/home/你的用户名/CelfnowPanel1.7.0Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -283,29 +296,42 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
     <td><b>Log Merger</b><br>Merge multiple logs into one for easier troubleshooting</td>
   </tr>
   <tr>
-    <td><b>Map</b><br>Render a world backup as a top-down server map — canopy / surface views, with future-block &amp; color-override support</td>
+    <td><b>Map</b><br>Read-only top-down view of a world backup — manual button only, blurry overview + on-demand zoom tiles, future-block &amp; color-override support</td>
     <td><b>Tunneling</b><br>Built-in OpenFrp / Sakura / self-hosted frps; tokens encrypted and never written into the config file</td>
   </tr>
   <tr>
     <td><b>Quick Commands</b><br>One compact pill row for common commands, expandable / collapsible even in the smallest window</td>
     <td><b>Adaptive Layout</b><br>Sidebar goes compact on small windows and scales up on large / fullscreen windows — no scrollbars</td>
   </tr>
-</table>
-
-### Map: turn a world backup into a top-down server map (new in v1.6.0)
-
-<table>
   <tr>
-    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="Map · Canopy view"><br>Map · Canopy view (leaves &amp; vegetation)</td>
-    <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="Map · Surface view"><br>Map · Surface view (terrain &amp; water)</td>
+    <td><b>Map Settings</b><br>Per-server limits: display range, sampling, CPU / memory / tile cache and what happens while the server is running</td>
+    <td><b>On-demand Rendering</b><br>Only a blurry overview is generated; zooming renders just the visible sharp tiles — never one huge image</td>
   </tr>
 </table>
 
-- **Read-only backup**: reads the latest full world backup (Bedrock LevelDB + subchunk v9) — the running server is never touched; no Java, plugins, or browser needed.
-- **Two views**: Canopy (leaves & vegetation) and Surface (terrain & water); the on-map coordinate badge shows `X … Z …` live, with scroll-wheel zoom and drag-to-pan.
-- **Backup switching / export**: pick older full backups from the dropdown (cached ones open instantly), regenerate, or export PNG; new backups are pre-rendered automatically, and map caches follow the backup retention count.
-- **Future-proof**: three-layer block colours (built-in exact table → family rules → stable fallback) with unknown-block notices; override colours in `~/.celfnow_panel_map_colors.json` (wildcards supported, cache rebuilds automatically); new biomes don't break the map.
-- Details: [Map Guide](docs/地图新方块与群系适配说明-20261217.md) · [Changelog](docs/更新说明-v1.6.0.md) · [Security Review](docs/安全审查-20261217更新.md) · [Release Notes](docs/更新报告-v1.6.0.md)
+### Map: manual generate · blurry overview · on-demand zoom tiles (reworked in v1.7.0)
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/map.png" width="100%" alt="Map · Canopy view"><br>Map · Canopy view (overview + sharp tiles when zoomed in)</td>
+    <td align="center" width="50%"><img src="docs/images/map-surface.png" width="100%" alt="Map · Surface view"><br>Map · Surface view (terrain &amp; water)</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/images/map-cta.png" width="100%" alt="Generate map"><br>Nothing runs until you click the centred “Generate map” button</td>
+    <td align="center" width="50%"><img src="docs/images/map-settings.png" width="100%" alt="Map settings"><br>Map settings · per-server range / presets / custom high limits / running policy</td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/map-tiles.png" width="86%" alt="On-demand sharp tiles when zoomed in"><br>When zoomed in, only visible 256×256 tiles are rendered on demand (synthetic test world)</td>
+  </tr>
+</table>
+
+- **Manual only, centred button**: no auto-generation on backup completion, opening the page, switching backups or palette changes; only clicking the centred “Generate map” (or “Regenerate” top-right) reads the backup. Progress / ETA + cancel while running.
+- **Never renders one huge image**: generation writes compact surface data (8 bytes per column) + a low-res blurry overview (512 / 1024 / 2048 / 4096 px longest side); when zoomed in, only visible 256×256 tiles are rendered on demand (~56–61 ms each, memory + disk LRU cache). Unloaded areas keep the blurry overview.
+- **Per-server map settings**: enable toggle; display range (whole world / spawn radius 64–16384 / custom rectangle); presets (Light / Balanced / Detailed / Custom); sampling 1 / 2 / 4 blocks per point; CPU cap 0–100%; memory cap up to 64 GB; overview 512–4096 px; tile cache up to 16 GB; when the server is running: Ask (default, auto-throttles to ≤50% CPU) / Block / Allow.
+- **Reads & memory**: a real 43,008-column backup reads in 0.45 s and generates in 1.09 s; synthetic 2048² reads in 2.47 s with ~71 MB RSS (old report: 133.6 s / 2.56 GB); synthetic 4096² reads in ~10 s with ~177 MB RSS (old: MemoryError). Dense real worlds are heavier — tune range / sampling / memory cap / Light preset.
+- **F-01 missing chunks fixed**: FIRST / MIDDLE / LAST WAL fragments are reassembled; missing chunks are reported on the map page with example coordinates; staged progress + cancel.
+- **Upgrade note**: old full-image caches are no longer used; the map page asks to regenerate once; the old auto-generate switch has been removed.
+- Docs: [Release Notes v1.7.0](docs/更新报告-v1.7.0.md) · [Changelog v1.7.0](docs/更新说明-v1.7.0.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.0.md) · [Security Review](docs/安全审查-v1.7.0更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json)
 
 ### Screenshots
 
@@ -353,7 +379,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
-> What's new in this release: [Release Notes v1.6.0](docs/更新报告-v1.6.0.md) (map page, adaptive sidebar, page-switch ghosting fix, test-report fixes, future-block map palettes, security hardening; Chinese). Docs: [Changelog](docs/更新说明-v1.6.0.md) · [Security Review](docs/安全审查-20261217更新.md) · [Map Guide](docs/地图新方块与群系适配说明-20261217.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
+> What's new in this release: [Release Notes v1.7.0](docs/更新报告-v1.7.0.md) (map rework: manual generation, centred button, blurry overview, on-demand tiles, per-server map settings; F-01 missing-chunk fix; read/memory optimizations; Chinese). Docs: [Changelog](docs/更新说明-v1.7.0.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.0.md) · [Security Review](docs/安全审查-v1.7.0更新.md) · [Color Overrides Example](docs/地图颜色覆盖示例.json).
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
@@ -369,13 +395,13 @@ The Linux build is a **single self-contained executable**: no installer, no root
 2. Make it executable:
 
    ```bash
-   chmod +x CelfnowPanel1.6.0Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.0Linux.celfnowpanel
    ```
 
 3. Launch it from a terminal:
 
    ```bash
-   ./CelfnowPanel1.6.0Linux.celfnowpanel
+   ./CelfnowPanel1.7.0Linux.celfnowpanel
    ```
 
 4. On first launch you will be asked to choose a **default storage folder** (defaults to `~/CelfnowPanel`). The panel then creates `servers`, `downloads`, `library`, `backups` and `logs` inside it.
@@ -398,7 +424,7 @@ To add it to your application menu, create `~/.local/share/applications/celfnow-
 Type=Application
 Name=Celfnow Panel
 Comment=Minecraft server management panel
-Exec=/home/your-user/CelfnowPanel1.6.0Linux.celfnowpanel
+Exec=/home/your-user/CelfnowPanel1.7.0Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
