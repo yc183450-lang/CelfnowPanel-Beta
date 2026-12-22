@@ -82,6 +82,21 @@
   </tr>
 </table>
 
+### v1.7.4 更新：地图按坐标只生成一块 · 生成范围模式 · 1.7.3 测试报告修复（2026-12-22）
+
+<table>
+  <tr>
+    <td align="center" width="100%"><img src="docs/images/map-modes-1.7.4.png" width="100%" alt="地图生成范围模式"><br>地图页同一行选 完整 / 选区 / 出生点 / 矩形；选区填基地 X/Z + 半径，只读这块；生成后导出就是基地全图</td>
+  </tr>
+</table>
+
+- **地图：按坐标只生成一块（选区生成）**：不再先读整张地图。填中心 X / Z，选方形或圆形，填半径（64–16384 格）→ 点「生成此范围」，只读取/渲染这一块，其他区块不读。合成 1536×1536 世界：完整 9,216 区块 → 选区 320 方形 1,681（18%）；圆形 1,326（14%）；出生点 192 只有 625（7%）。生成完的地图本身就是基地全图，右上角「导出图片」直接导出。
+- **生成范围模式**：「树冠版 / 地表版」同一行新增 `完整 / 选区 / 出生点 / 矩形`；地图设置也同步四个模式（完整生成 / 出生点范围 / 自定义矩形 / 选区生成）。空态即可先填坐标；改模式不会自动生成，点生成时按当前选择生效。
+- **文案收短**：状态只留「时间 · 备份大小 · 范围 · 尺寸 · 读取区块 · 耗时」一行，提示每个模式一句；备注、采样、CPU/内存、损坏详情放悬停提示。
+- **包含 v1.7.3 测试报告修复**：侧栏自适应补齐紧凑档实测（980×640 自动 0.24 档 622px，不再写死 640=紧凑，并修 Windows 紧凑档圆角）；自动回档深检最多 3 份 + 进度提示；有意删档重开的提醒。
+- **清理断头代码**：移除上一轮查看遮罩的残留、未使用常量与不可达校验，清理旧措辞与旧预览；lint 0、compileall 通过。
+- 详细文档：[更新报告 v1.7.4](docs/更新报告-v1.7.4.md) · [更新说明 v1.7.4](docs/更新说明-v1.7.4.md) · [更新说明 v1.7.3](docs/更新说明-v1.7.3.md)。升级：1.7.2 → 1.7.4 直接覆盖；存档、备份、设置、地图缓存 v2 都保留。
+
 ### v1.7.2 更新：存档自动回档 · 启动加载页 · 测试报告修复（2026-12-19）
 
 <table>
@@ -183,7 +198,7 @@
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
-> 本版更新内容见 [更新报告 v1.7.2](docs/更新报告-v1.7.2.md)（存档自动回档、启动加载页、地图健壮性修复、文案与主页过渡）；详细文档：[更新说明](docs/更新说明-v1.7.2.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [安全审查 v1.7.1](docs/安全审查-v1.7.1更新.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
+> 本版更新内容见 [更新报告 v1.7.4](docs/更新报告-v1.7.4.md)（地图按坐标只生成一块、生成范围模式、1.7.3 侧栏/深检修复、断头代码清理）；详细文档：[更新说明 v1.7.4](docs/更新说明-v1.7.4.md) · [更新说明 v1.7.3](docs/更新说明-v1.7.3.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
@@ -199,13 +214,13 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 2. 给文件加上执行权限：
 
    ```bash
-   chmod +x CelfnowPanel1.7.2Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.4Linux.celfnowpanel
    ```
 
 3. 在终端里运行：
 
    ```bash
-   ./CelfnowPanel1.7.2Linux.celfnowpanel
+   ./CelfnowPanel1.7.4Linux.celfnowpanel
    ```
 
 4. 首次启动会让你选「默认存储区」（默认 `~/CelfnowPanel`），确认后自动生成 `servers`、`downloads`、`library`、`backups`、`logs` 五个目录。
@@ -228,7 +243,7 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 Type=Application
 Name=Celfnow Panel
 Comment=橙风面板 · Minecraft 服务器管理面板
-Exec=/home/你的用户名/CelfnowPanel1.7.2Linux.celfnowpanel
+Exec=/home/你的用户名/CelfnowPanel1.7.4Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -348,6 +363,15 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
   </tr>
 </table>
 
+### v1.7.4 update: render only around a coordinate · generation-scope modes · 1.7.3 fixes (2026-12-22)
+
+- **Map: generate only around a coordinate.** Enter X / Z, pick square or circle, set a radius (64–16384), and click “Generate this area”: only that block is read and rendered; the rest of the world is never touched. Synthetic 1536² world: full 9,216 chunks → area r=320 square 1,681 (18%) / circle 1,326 (14%); spawn r=192 only 625 (7%). The generated map is the base image — use “Export image”.
+- **Generation scope modes** on the same row as Canopy / Surface: Full / Area / Spawn / Rectangle; Map Settings offers the same four modes. Empty state accepts coordinates before the first generation.
+- **Shorter copy**: one status line (time · backup size · scope · size · chunks · time) and one hint per mode; full details remain in tooltips.
+- **Includes v1.7.3 report fixes**: adaptive sidebar now measures the compact tiers (980×640 picks tier 0.24 = 622 px), Windows compact button radius, auto-restore deep-check cap 3 + progress, intentional-reset warning.
+- **Dead-code cleanup**: removed the previous view-mask leftovers, unused constant, unreachable validation branches and stale wording/previews.
+- Docs: [Release Notes v1.7.4](docs/更新报告-v1.7.4.md) · [Changelog v1.7.4](docs/更新说明-v1.7.4.md) · [Changelog v1.7.3](docs/更新说明-v1.7.3.md)
+
 ### v1.7.2 update: corrupt-world auto-restore · in-window loading · test-report fixes (2026-12-19)
 
 - Optional **auto-restore from the latest healthy full backup** when the world is found corrupted (off by default; Backup > Backup settings). It checks before start and after stop, selects the newest valid full backup, keeps a pre-restore backup, and blocks start if no healthy backup exists.
@@ -442,7 +466,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
-> What's new in this release: [Release Notes v1.7.2](docs/更新报告-v1.7.2.md) (optional corrupt-world auto-restore, in-window loading page with crossfade, v1.7.1 test-report fixes, copy polish and home fade). Docs: [Changelog v1.7.2](docs/更新说明-v1.7.2.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md).
+> What's new in this release: [Release Notes v1.7.4](docs/更新报告-v1.7.4.md) (render only around a coordinate, generation-scope modes, shorter copy, 1.7.3 sidebar/deep-check fixes, dead-code cleanup). Docs: [Changelog v1.7.4](docs/更新说明-v1.7.4.md) · [Changelog v1.7.3](docs/更新说明-v1.7.3.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md).
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
@@ -458,13 +482,13 @@ The Linux build is a **single self-contained executable**: no installer, no root
 2. Make it executable:
 
    ```bash
-   chmod +x CelfnowPanel1.7.2Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.4Linux.celfnowpanel
    ```
 
 3. Launch it from a terminal:
 
    ```bash
-   ./CelfnowPanel1.7.2Linux.celfnowpanel
+   ./CelfnowPanel1.7.4Linux.celfnowpanel
    ```
 
 4. On first launch you will be asked to choose a **default storage folder** (defaults to `~/CelfnowPanel`). The panel then creates `servers`, `downloads`, `library`, `backups` and `logs` inside it.
@@ -487,7 +511,7 @@ To add it to your application menu, create `~/.local/share/applications/celfnow-
 Type=Application
 Name=Celfnow Panel
 Comment=Minecraft server management panel
-Exec=/home/your-user/CelfnowPanel1.7.2Linux.celfnowpanel
+Exec=/home/your-user/CelfnowPanel1.7.4Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -562,4 +586,3 @@ In short:
 <p align="center">
   <sub>Dreamland Studio · Celfnow Panel / 橙风面板</sub>
 </p>
-
