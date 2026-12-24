@@ -4,7 +4,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/icon.png" width="112" alt="Celfnow Panel 图标">
+  <img src="docs/images/icon-hollow.png" width="112" alt="Celfnow Panel 图标">
 </p>
 
 <h1 align="center">Celfnow Panel | 橙风面板</h1>
