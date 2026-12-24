@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Celfnow Panel · Home concept 1.8.1</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1240px; height: 800px; overflow: hidden; background: #14110e; }
+  body { font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; color: #f1ece5; -webkit-font-smoothing: antialiased; }
+  .app { width: 1240px; height: 800px; display: flex; background:
+      radial-gradient(900px 480px at 70% -10%, rgba(255,122,24,.055), transparent 65%), #14110e; }
+  .num { font-family: Bahnschrift, "Microsoft YaHei UI", sans-serif; font-feature-settings: "tnum"; letter-spacing: 0; }
+  .mono { font-family: "Cascadia Mono", Consolas, monospace; }
+
+  /* left visual spine */
+  .spine { width: 252px; height: 800px; position: relative; overflow: hidden; flex: none; border-right: 1px solid rgba(255,255,255,.055); }
+  .spine .bg { position: absolute; inset: 0; background: url("assets/home_banner.jpg") center/cover no-repeat; filter: saturate(.85) brightness(.62); }
+  .spine .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15,12,10,.68) 0%, rgba(15,12,10,.16) 34%, rgba(15,12,10,.42) 68%, rgba(15,12,10,.93) 100%); }
+  .brand { position: absolute; left: 22px; top: 22px; display: flex; align-items: center; gap: 10px; }
+  .brand img { width: 30px; height: 30px; image-rendering: auto; }
+  .brand .name { font-family: Bahnschrift, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: .2px; }
+  .brand .cn { font-size: 9px; color: #b8ada1; letter-spacing: 2px; margin-top: 1px; }
+  .spine .mark { position: absolute; left: 22px; top: 92px; display: flex; gap: 3px; opacity: .8; }
+  .spine .mark i { width: 5px; height: 5px; background: #ff8c35; display: block; }
+  .spine .mark i:nth-child(2n) { opacity: .35; }
+  .spine .mark i:nth-child(5) { opacity: .1; }
+  .clock-wrap { position: absolute; left: 22px; right: 22px; bottom: 28px; }
+  .clock { font-family: Bahnschrift, sans-serif; font-weight: 600; font-size: 52px; line-height: 1; letter-spacing: -1px; }
+  .clock small { font-size: 22px; color: #d8c9b8; font-weight: 400; margin-left: 4px; }
+  .date { margin-top: 8px; font-size: 11px; color: #b9ad9f; letter-spacing: .3px; }
+  .spine .count { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.11); font-size: 10.5px; color: #b9ad9f; display: flex; justify-content: space-between; }
+  .spine .count b { color: #ffb066; font-weight: 600; }
+
+  /* main */
+  .main { flex: 1; height: 800px; padding: 24px 26px 18px 28px; display: flex; flex-direction: column; min-width: 0; }
+  .top { display: flex; align-items: flex-end; justify-content: space-between; height: 44px; flex: none; }
+  .top h1 { font-size: 21px; font-weight: 700; letter-spacing: -.3px; }
+  .top h1 span { color: #8b7f73; font-size: 11px; font-weight: 500; margin-left: 8px; letter-spacing: 0; }
+  .top .concept { font-family: "Cascadia Mono", Consolas, monospace; font-size: 8.5px; color: #6b6158; letter-spacing: 1.2px; margin-left: 14px; border: 1px solid rgba(255,255,255,.08); padding: 2px 5px; vertical-align: 4px; }
+  .btn-new { background: #ff7a18; color: #211308; border: none; height: 34px; padding: 0 16px 0 13px; border-radius: 9px; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 7px; font-family: inherit; box-shadow: 0 3px 12px rgba(255,122,24,.14); }
+  .btn-new .plus { font-size: 17px; line-height: 1; font-weight: 400; margin-top: -1px; }
+
+  .hero-row { margin-top: 18px; display: flex; gap: 16px; height: 226px; flex: none; }
+  .hero { flex: 1; min-width: 0; position: relative; border: 1px solid rgba(255,255,255,.075); border-radius: 14px;
+          background: linear-gradient(135deg, rgba(40,34,29,.82), rgba(28,24,21,.78)); padding: 18px 22px 14px; overflow: hidden; }
+  /* pixel corner motif */
+  .hero .pix { position: absolute; right: 16px; top: 14px; display: grid; grid-template-columns: repeat(4, 4px); gap: 2px; opacity: .9; }
+  .hero .pix i { width: 4px; height: 4px; background: #ff7a18; display: block; }
+  .hero .pix i:nth-child(1), .hero .pix i:nth-child(3), .hero .pix i:nth-child(6), .hero .pix i:nth-child(8),
+  .hero .pix i:nth-child(9), .hero .pix i:nth-child(11), .hero .pix i:nth-child(14), .hero .pix i:nth-child(16) { opacity: .13; }
+  .hero .eyebrow { font-size: 10.5px; color: #9e9286; letter-spacing: 1.6px; }
+  .hero .online { display: flex; align-items: baseline; gap: 10px; margin-top: 5px; }
+  .hero .big { font-size: 92px; font-weight: 600; line-height: .95; color: #ffb066; letter-spacing: -3px; }
+  .hero .unit { font-size: 13px; color: #c9beb2; }
+  .hero .sub { font-size: 10.5px; color: #857a6f; margin-left: 2px; }
+  .hero .chart { position: absolute; left: 22px; right: 22px; bottom: 38px; height: 66px; }
+  .hero .legend { position: absolute; left: 22px; right: 22px; bottom: 13px; display: flex; align-items: center; gap: 16px; font-size: 10.5px; color: #9c9085; }
+  .hero .legend b { color: #e6ddd3; font-weight: 500; margin-left: 4px; }
+  .hero .legend .dot { display: inline-block; width: 5px; height: 5px; margin-right: 5px; vertical-align: 1px; background: #ff8c35; }
+  .hero .legend .dot.g { background: #4fbf8b; }
+  .hero .legend .dot.f { background: #5d554d; }
+  .hero .legend .more { margin-left: auto; color: #ffb066; font-size: 10.5px; }
+
+  .metrics { width: 226px; flex: none; display: flex; flex-direction: column; gap: 10px; }
+  .metric { flex: 1; border: 1px solid rgba(255,255,255,.06); border-radius: 14px; background: rgba(30,26,22,.62); padding: 12px 16px 10px; display: flex; flex-direction: column; justify-content: space-between; }
+  .metric .k { font-size: 10px; color: #8e8276; letter-spacing: 1.4px; }
+  .metric .v { font-size: 36px; font-weight: 600; line-height: 1; letter-spacing: -.5px; }
+  .metric .v small { font-size: 14px; color: #a89b8d; font-weight: 400; margin-left: 2px; }
+  .metric .bar { height: 3px; background: rgba(255,255,255,.08); border-radius: 2px; overflow: hidden; }
+  .metric .bar i { display: block; height: 100%; background: #ff8c35; border-radius: 2px; }
+  .metric.mem .bar i { background: #ffb066; }
+  .metric .foot { display: flex; justify-content: space-between; font-size: 9.5px; color: #7b7065; }
+
+  .section-head { margin-top: 22px; display: flex; align-items: baseline; gap: 10px; height: 22px; flex: none; }
+  .section-head h2 { font-size: 14px; font-weight: 600; letter-spacing: .2px; }
+  .section-head span { font-size: 10.5px; color: #83786d; }
+  .section-head .right { margin-left: auto; font-size: 10.5px; color: #8c8074; }
+
+  .servers { margin-top: 9px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; height: 146px; flex: none; }
+  .srv { position: relative; border: 1px solid rgba(255,255,255,.065); border-radius: 13px; background: rgba(31,27,23,.62); padding: 13px 14px 11px; overflow: hidden; }
+  .srv.run { border-color: rgba(95,224,140,.17); background: linear-gradient(160deg, rgba(38,39,30,.8), rgba(29,27,22,.72)); }
+  .srv .row1 { display: flex; align-items: center; justify-content: space-between; font-size: 9.5px; color: #8d8175; letter-spacing: .6px; }
+  .srv .state { display: flex; align-items: center; gap: 5px; }
+  .srv .state i { width: 5px; height: 5px; border-radius: 50%; background: #5d554d; }
+  .srv.run .state i { background: #5fe08c; box-shadow: 0 0 0 3px rgba(95,224,140,.10); }
+  .srv.run .state { color: #8dd9af; }
+  .srv .menu { color: #7b7065; font-size: 15px; letter-spacing: 1px; line-height: 8px; }
+  .srv h3 { font-size: 15.5px; font-weight: 600; margin-top: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .srv .path { font-size: 9px; color: #6b6158; margin-top: 3px; }
+  .srv .bottom { display: flex; align-items: flex-end; justify-content: space-between; margin-top: 10px; }
+  .srv .players { font-family: Bahnschrift, sans-serif; font-size: 27px; font-weight: 600; line-height: .9; }
+  .srv .players small { font-size: 9.5px; font-family: "Microsoft YaHei UI", sans-serif; color: #8b7f73; font-weight: 400; margin-left: 3px; }
+  .srv .open { font-size: 10px; color: #b6a99a; padding-bottom: 2px; }
+  .srv .open b { color: #ffb066; font-weight: 500; margin-left: 3px; }
+  .srv.add { border-style: dashed; border-color: rgba(255,255,255,.12); background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #8d8175; }
+  .srv.add .plus { width: 34px; height: 34px; border-radius: 9px; border: 1px solid rgba(255,122,24,.3); color: #ff9b4d; font-size: 22px; line-height: 31px; text-align: center; font-weight: 300; }
+  .srv.add span { font-size: 11px; }
+
+  .storage { margin-top: auto; flex: none; border-top: 1px solid rgba(255,255,255,.06); padding-top: 11px; display: flex; align-items: center; gap: 12px; font-size: 10px; color: #8a7f73; }
+  .storage .label { letter-spacing: 1.2px; font-size: 9.5px; }
+  .storage .bar { flex: 1; height: 4px; background: rgba(255,255,255,.06); border-radius: 2px; display: flex; overflow: hidden; gap: 2px; }
+  .storage .bar i { display: block; height: 100%; }
+  .storage .val { color: #b8ab9b; }
+  .storage .val b { color: #e7ded3; font-weight: 500; font-family: Bahnschrift, sans-serif; font-size: 11px; }
+
+  /* right rail */
+  .rail { width: 68px; height: 800px; flex: none; background: #110f0d; border-left: 1px solid rgba(255,255,255,.045); display: flex; flex-direction: column; align-items: center; padding: 24px 0 18px; }
+  .rail .item { width: 40px; height: 40px; margin-bottom: 10px; display: flex; align-items: center; justify-content: center; color: #857a6e; border-radius: 10px; }
+  .rail .item.active { background: rgba(255,122,24,.15); color: #ff9a49; box-shadow: inset 0 0 0 1px rgba(255,122,24,.22); }
+  .rail .item svg { width: 18px; height: 18px; display: block; }
+  .rail .sp { flex: 1; }
+  .rail .gear { color: #95897c; }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="spine">
+    <div class="bg"></div><div class="shade"></div>
+    <div class="brand">
+      <img src="assets/logo_hollow.png" alt="">
+      <div><div class="name">Celfnow</div><div class="cn">橙风面板</div></div>
+    </div>
+    <div class="mark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="clock-wrap">
+      <div class="clock">22:48<small>55</small></div>
+      <div class="date">12月24日 · 星期四</div>
+      <div class="count"><span>服务器</span><span><b>3</b> 台 · <b>0</b> 台运行</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="top">
+      <h1>服务器<span>3 台</span><em class="concept">CONCEPT · 1.8.1</em></h1>
+      <button class="btn-new"><span class="plus">＋</span>新建服务器</button>
+    </div>
+
+    <div class="hero-row">
+      <section class="hero">
+        <div class="pix"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="eyebrow">在线人数</div>
+        <div class="online"><span class="big num">3</span><span class="unit">人正在玩</span></div>
+        <div class="sub">最近 24 小时 · 峰值 5</div>
+        <svg class="chart" viewBox="0 0 500 66" preserveAspectRatio="none">
+          <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8c35" stop-opacity=".22"/><stop offset="1" stop-color="#ff8c35" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0,57 L32,57 L32,48 L74,48 L74,51 L112,51 L112,38 L150,38 L150,42 L190,42 L190,29 L226,29 L226,32 L268,32 L268,22 L300,22 L300,35 L338,35 L338,40 L380,40 L380,30 L414,30 L414,27 L452,27 L452,44 L500,44 L500,66 L0,66 Z" fill="url(#g)"/>
+          <path d="M0,57 L32,57 L32,48 L74,48 L74,51 L112,51 L112,38 L150,38 L150,42 L190,42 L190,29 L226,29 L226,32 L268,32 L268,22 L300,22 L300,35 L338,35 L338,40 L380,40 L380,30 L414,30 L414,27 L452,27 L452,44 L500,44" fill="none" stroke="#ff8c35" stroke-width="1.7" stroke-linejoin="round"/>
+        </svg>
+        <div class="legend">
+          <span><i class="dot g"></i>我的服务器<b>2</b></span>
+          <span><i class="dot"></i>服务器 2<b>1</b></span>
+          <span><i class="dot f"></i>服务器 3<b>0</b></span>
+          <span class="more">展开排行 ↓</span>
+        </div>
+      </section>
+
+      <section class="metrics">
+        <div class="metric">
+          <div class="k">CPU</div>
+          <div class="v num">30<small>%</small></div>
+          <div class="bar"><i style="width:30%"></i></div>
+          <div class="foot"><span>本机</span><span>8 线程</span></div>
+        </div>
+        <div class="metric mem">
+          <div class="k">内存</div>
+          <div class="v num">81<small>%</small></div>
+          <div class="bar"><i style="width:81%"></i></div>
+          <div class="foot"><span>已用 13.0 GB</span><span>共 16 GB</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="section-head"><h2>服务器</h2><span>3 台</span><span class="right">按名称排序</span></div>
+    <div class="servers">
+      <div class="srv run">
+        <div class="row1"><span class="state"><i></i>运行中</span><span class="menu">···</span></div>
+        <h3>我的服务器</h3><div class="path mono">servers / 3-2</div>
+        <div class="bottom"><div class="players num">2<small>在线</small></div><div class="open">打开 <b>→</b></div></div>
+      </div>
+      <div class="srv run">
+        <div class="row1"><span class="state"><i></i>运行中</span><span class="menu">···</span></div>
+        <h3>服务器 2</h3><div class="path mono">servers / 2</div>
+        <div class="bottom"><div class="players num">1<small>在线</small></div><div class="open">打开 <b>→</b></div></div>
+      </div>
+      <div class="srv">
+        <div class="row1"><span class="state"><i></i>未运行</span><span class="menu">···</span></div>
+        <h3>服务器 3</h3><div class="path mono">servers / 3-2</div>
+        <div class="bottom"><div class="players num">0<small>在线</small></div><div class="open">打开 <b>→</b></div></div>
+      </div>
+      <div class="srv add"><div class="plus">＋</div><span>新建服务器</span></div>
+    </div>
+
+    <div class="storage">
+      <span class="label">存储</span>
+      <div class="bar"><i style="width:18%;background:#ff8c35"></i><i style="width:9%;background:#8a7cf0"></i><i style="width:5%;background:#4d9fe8"></i></div>
+      <span class="val"><b>14.2</b> / 64 GB</span>
+    </div>
+  </main>
+
+  <aside class="rail">
+    <div class="item active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V9m5 10V5m5 14v-7m5 7V8"/></svg></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 20V10m7 10V4m7 16v-7"/></svg></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg></div>
+    <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></div>
+    <div class="sp"></div>
+    <div class="item gear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4.4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4.4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg></div>
+  </aside>
+</div>
+</body>
+</html>
