@@ -82,20 +82,27 @@
   </tr>
 </table>
 
-### v1.7.4 更新：地图按坐标只生成一块 · 生成范围模式 · 1.7.3 测试报告修复（2026-12-22）
+### v1.7.5 更新：一键开服整页 · 应用内卡片弹窗 · 快捷下载进度圆 · 三列主页（2026-12-24）
 
 <table>
   <tr>
-    <td align="center" width="100%"><img src="docs/images/map-modes-1.7.4.png" width="100%" alt="地图生成范围模式"><br>地图页同一行选 完整 / 选区 / 出生点 / 矩形；选区填基地 X/Z + 半径，只读这块；生成后导出就是基地全图</td>
+    <td align="center" width="50%"><img src="docs/images/new-server-1.7.5.png" width="100%" alt="一键开服整页"><br>一键开服改成主窗口整页：保留右侧导航栏，两张满强调色卡片</td>
+    <td align="center" width="50%"><img src="docs/images/quick-download-1.7.5.png" width="100%" alt="快捷下载进度圆"><br>快捷下载：幕布淡入、左侧大卡片放大滑出、圆环原地放大</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/images/delete-dialog-1.7.5.png" width="100%" alt="删除服务端应用内卡片"><br>「删除服务端」等 12 个旧 QDialog 全部改成应用内卡片弹窗</td>
+    <td align="center"><img src="docs/images/hub-3col-1.7.5.png" width="100%" alt="主页三列"><br>窗口够宽（约 1464px+）一行三个服务器；1240×800 仍为两列</td>
   </tr>
 </table>
 
-- **地图：按坐标只生成一块（选区生成）**：不再先读整张地图。填中心 X / Z，选方形或圆形，填半径（64–16384 格）→ 点「生成此范围」，只读取/渲染这一块，其他区块不读。合成 1536×1536 世界：完整 9,216 区块 → 选区 320 方形 1,681（18%）；圆形 1,326（14%）；出生点 192 只有 625（7%）。生成完的地图本身就是基地全图，右上角「导出图片」直接导出。
-- **生成范围模式**：「树冠版 / 地表版」同一行新增 `完整 / 选区 / 出生点 / 矩形`；地图设置也同步四个模式（完整生成 / 出生点范围 / 自定义矩形 / 选区生成）。空态即可先填坐标；改模式不会自动生成，点生成时按当前选择生效。
-- **文案收短**：状态只留「时间 · 备份大小 · 范围 · 尺寸 · 读取区块 · 耗时」一行，提示每个模式一句；备注、采样、CPU/内存、损坏详情放悬停提示。
-- **包含 v1.7.3 测试报告修复**：侧栏自适应补齐紧凑档实测（980×640 自动 0.24 档 622px，不再写死 640=紧凑，并修 Windows 紧凑档圆角）；自动回档深检最多 3 份 + 进度提示；有意删档重开的提醒。
-- **清理断头代码**：移除上一轮查看遮罩的残留、未使用常量与不可达校验，清理旧措辞与旧预览；lint 0、compileall 通过。
-- 详细文档：[更新报告 v1.7.4](docs/更新报告-v1.7.4.md) · [更新说明 v1.7.4](docs/更新说明-v1.7.4.md) · [更新说明 v1.7.3](docs/更新说明-v1.7.3.md)。升级：1.7.2 → 1.7.4 直接覆盖；存档、备份、设置、地图缓存 v2 都保留。
+- **一键开服整页**：原「新建服务器」弹窗改成主窗口里的整页，**保留右侧 84px 导航栏**；两张卡片与主按钮同色铺满；980×640 / 1240×800 不溢出；旧的 `new_server_dialog.py` 删除。
+- **所有弹窗统一成应用内卡片**：`QMessageBox` / `QInputDialog` / `QProgressDialog` 全站替换；另外 **12 个自绘 QDialog**（删除服务端、回档确认、白名单、EULA、合并日志、定时重启、重启确认、编辑服务器、默认存储区、装到服务器、添加隧道、入服欢迎）改成 `CardWindowDialog`：无系统标题栏 / 图标、不能拖出窗口、小窗口可滚动；980×640 删除服务端 612×629 无滚动条完整显示；系统文件 / 文件夹选择器仍是 `QFileDialog`。
+- **快捷下载进度圆 + 自动引导**：只在快捷开服生效——点下载后幕布 240ms 淡入，**左侧说明卡片**从被点版本卡片位置以 0.86× 放大滑出（500ms），右侧圆环原地 0.68×→1.0 放大；完成后变绿停 0.5s 自动滑入开服引导（340ms）；点「使用」直接滑入，不再闪整页 / 重复扫 zip（`_use` 400ms+ → 69ms）；右侧栏「下载」保持原逻辑。
+- **服务器主页响应式三列**：右栏可用宽 ≥1000px（约窗口 ≥1464px）才三列；**1240×800 两列**（单卡约 379px）、1440×900 两列、1500×900 三列（单卡约 333px）；三列门槛从 720 按反馈调大；并修掉初始两列时「幽灵第三列 / 添加卡掉到第二行」的布局 bug（列拉伸与卡片位置统一到 `_regrid`）。
+- **v1.7.4 测试报告修复**：M-01 地图窄屏模式条 / 底部工具条截断；L-01 回档 `max_deep` 负数；L-02 口径说明。
+- **断头代码清理**：删旧弹窗入口和本轮无用字段 / 参数 / 信号，清掉 9 个长期未用符号；打包说明统一为单文件 exe。
+- 测试：新增 **26 条**；全量 **1172 passed / 19 skipped / 5 failed（原有 Windows 旧测试）/ 72 subtests**；lint 0、compileall 通过。
+- 详细文档：[更新报告 v1.7.5](docs/更新报告-v1.7.5.md) · [更新说明 v1.7.5](docs/更新说明-v1.7.5.md) · [预览目录](docs/预览-v1.7.5/)；升级 1.7.4 → 1.7.5 直接覆盖，存档 / 备份 / 设置 / 地图缓存保留。
 
 ### v1.7.2 更新：存档自动回档 · 启动加载页 · 测试报告修复（2026-12-19）
 
@@ -198,7 +205,7 @@
 2. 首次启动，点「添加服务器」，选择服务端所在的文件夹（Windows 为 `bedrock_server.exe`，Linux 为 `bedrock_server`）。
 3. 想使用「在线排行」「入服欢迎」，请**通过面板启动服务器**——这些功能需要读取控制台日志。
 
-> 本版更新内容见 [更新报告 v1.7.4](docs/更新报告-v1.7.4.md)（地图按坐标只生成一块、生成范围模式、1.7.3 侧栏/深检修复、断头代码清理）；详细文档：[更新说明 v1.7.4](docs/更新说明-v1.7.4.md) · [更新说明 v1.7.3](docs/更新说明-v1.7.3.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
+> 本版更新内容见 [更新报告 v1.7.5](docs/更新报告-v1.7.5.md)（一键开服整页、全站卡片弹窗、快捷下载进度圆、主页响应式三列、断头代码清理）；详细文档：[更新说明 v1.7.5](docs/更新说明-v1.7.5.md) · [地图性能与设置说明](docs/地图性能与设置说明-v1.7.1.md) · [颜色覆盖示例](docs/地图颜色覆盖示例.json)。
 
 > [!NOTE]
 > Windows 版安装包暂未做代码签名，可能触发「已保护你的电脑」提示。确认文件来自本仓库后，点「更多信息 → 仍要运行」即可。
@@ -214,13 +221,13 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 2. 给文件加上执行权限：
 
    ```bash
-   chmod +x CelfnowPanel1.7.4Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.5Linux.celfnowpanel
    ```
 
 3. 在终端里运行：
 
    ```bash
-   ./CelfnowPanel1.7.4Linux.celfnowpanel
+   ./CelfnowPanel1.7.5Linux.celfnowpanel
    ```
 
 4. 首次启动会让你选「默认存储区」（默认 `~/CelfnowPanel`），确认后自动生成 `servers`、`downloads`、`library`、`backups`、`logs` 五个目录。
@@ -243,7 +250,7 @@ Linux 版是**单文件可执行程序**：不用安装、不需要 root，也�
 Type=Application
 Name=Celfnow Panel
 Comment=橙风面板 · Minecraft 服务器管理面板
-Exec=/home/你的用户名/CelfnowPanel1.7.4Linux.celfnowpanel
+Exec=/home/你的用户名/CelfnowPanel1.7.5Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
@@ -363,14 +370,16 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
   </tr>
 </table>
 
-### v1.7.4 update: render only around a coordinate · generation-scope modes · 1.7.3 fixes (2026-12-22)
+### v1.7.5 update: full-page Quick Start · in-app card dialogs · quick-download progress ring · 3-column home (2026-12-24)
 
-- **Map: generate only around a coordinate.** Enter X / Z, pick square or circle, set a radius (64–16384), and click “Generate this area”: only that block is read and rendered; the rest of the world is never touched. Synthetic 1536² world: full 9,216 chunks → area r=320 square 1,681 (18%) / circle 1,326 (14%); spawn r=192 only 625 (7%). The generated map is the base image — use “Export image”.
-- **Generation scope modes** on the same row as Canopy / Surface: Full / Area / Spawn / Rectangle; Map Settings offers the same four modes. Empty state accepts coordinates before the first generation.
-- **Shorter copy**: one status line (time · backup size · scope · size · chunks · time) and one hint per mode; full details remain in tooltips.
-- **Includes v1.7.3 report fixes**: adaptive sidebar now measures the compact tiers (980×640 picks tier 0.24 = 622 px), Windows compact button radius, auto-restore deep-check cap 3 + progress, intentional-reset warning.
-- **Dead-code cleanup**: removed the previous view-mask leftovers, unused constant, unreachable validation branches and stale wording/previews.
-- Docs: [Release Notes v1.7.4](docs/更新报告-v1.7.4.md) · [Changelog v1.7.4](docs/更新说明-v1.7.4.md) · [Changelog v1.7.3](docs/更新说明-v1.7.3.md)
+- **Quick Start is now a full page**: the old New Server dialog became a stack page while keeping the 84 px right rail; two accent-filled cards match the primary button colour; fits 980×640 and 1240×800.
+- **All dialogs are in-app cards**: `QMessageBox` / `QInputDialog` / `QProgressDialog` are replaced app-wide, and **12 legacy QDialogs** (delete server, restore, allowlist, EULA, merge logs, scheduled restart, restart confirm, edit server, storage root, install target, tunnel, welcome) now use `CardWindowDialog`: no Windows title bar/icon, cannot be dragged out, scrolls in small windows, 980×640 Delete Server fits at 612×629 with no scrollbar. System file/folder pickers remain `QFileDialog`.
+- **Quick-download progress ring**: quick-start flow only — the backdrop fades in (240 ms), the **left info card** grows from the clicked version card (0.86× → 1.0, 500 ms) while the ring pops in place (0.68× → 1.0); completion turns green then slides into the guide (340 ms). Clicking Use now slides immediately (no full-page flash, no duplicate zip scan; `_use` 400 ms+ → 69 ms). The right-rail Downloads page is unchanged.
+- **Responsive 3-column server grid**: three columns only when the right pane's usable width reaches 1000 px (window ≳ 1464 px); 1240×800 stays two columns (~379 px cards), 1440×900 two, 1500×900 three (~333 px cards). Also fixes the initial two-column "phantom third column" bug (column stretch and placement unified in `_regrid`).
+- **v1.7.4 report fixes**: M-01 narrow map toolbar, L-01 negative `max_deep`, L-02 wording.
+- **Dead-code cleanup**: removed the old Quick Start dialog and this round's unused fields/params/signals plus 9 long-unused symbols; packaging docs now consistently describe the single-file exe.
+- **Tests**: 26 new tests; full run **1172 passed / 19 skipped / 5 failed (pre-existing Windows-only tests) / 72 subtests**; linters 0, compileall clean.
+- Docs: [Release Notes v1.7.5](docs/更新报告-v1.7.5.md) · [Changelog v1.7.5](docs/更新说明-v1.7.5.md) · [Previews](docs/预览-v1.7.5/). Upgrade 1.7.4 → 1.7.5 by replacing the app; saves, backups, settings and map cache are kept.
 
 ### v1.7.2 update: corrupt-world auto-restore · in-window loading · test-report fixes (2026-12-19)
 
@@ -466,7 +475,7 @@ Celfnow Panel is a desktop control panel for Minecraft Bedrock servers. Start, m
 2. On first launch, click **Add Server** and choose the folder that contains your server executable (`bedrock_server.exe` on Windows, `bedrock_server` on Linux).
 3. To use Player Ranking and Welcome Messages, **start the server from the panel** — these features read the console log.
 
-> What's new in this release: [Release Notes v1.7.4](docs/更新报告-v1.7.4.md) (render only around a coordinate, generation-scope modes, shorter copy, 1.7.3 sidebar/deep-check fixes, dead-code cleanup). Docs: [Changelog v1.7.4](docs/更新说明-v1.7.4.md) · [Changelog v1.7.3](docs/更新说明-v1.7.3.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md).
+> What's new in this release: [Release Notes v1.7.5](docs/更新报告-v1.7.5.md) (full-page Quick Start, in-app card dialogs, quick-download progress ring, responsive three-column hub, dead-code cleanup). Docs: [Changelog v1.7.5](docs/更新说明-v1.7.5.md) · [Map Performance & Settings](docs/地图性能与设置说明-v1.7.1.md).
 
 > [!NOTE]
 > Windows builds are not code-signed yet, so Windows may show the "Windows protected your PC" prompt. If you downloaded the file from this repository, click **More info → Run anyway**.
@@ -482,13 +491,13 @@ The Linux build is a **single self-contained executable**: no installer, no root
 2. Make it executable:
 
    ```bash
-   chmod +x CelfnowPanel1.7.4Linux.celfnowpanel
+   chmod +x CelfnowPanel1.7.5Linux.celfnowpanel
    ```
 
 3. Launch it from a terminal:
 
    ```bash
-   ./CelfnowPanel1.7.4Linux.celfnowpanel
+   ./CelfnowPanel1.7.5Linux.celfnowpanel
    ```
 
 4. On first launch you will be asked to choose a **default storage folder** (defaults to `~/CelfnowPanel`). The panel then creates `servers`, `downloads`, `library`, `backups` and `logs` inside it.
@@ -511,7 +520,7 @@ To add it to your application menu, create `~/.local/share/applications/celfnow-
 Type=Application
 Name=Celfnow Panel
 Comment=Minecraft server management panel
-Exec=/home/your-user/CelfnowPanel1.7.4Linux.celfnowpanel
+Exec=/home/your-user/CelfnowPanel1.7.5Linux.celfnowpanel
 Terminal=false
 Categories=Game;Utility;
 ```
